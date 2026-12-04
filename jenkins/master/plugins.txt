@@ -4,3 +4,5 @@ docker-workflow
 configuration-as-code
 ssh-agent
 credentials-binding
+timestamper
+ws-cleanup

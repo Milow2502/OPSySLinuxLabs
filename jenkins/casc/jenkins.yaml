@@ -15,7 +15,7 @@ jenkins:
   nodes:
     - permanent:
         name: "agent-1"
-        labelString: "linux agent"
+        labelString: "linux"
         remoteFS: "/home/jenkins/agent"
         numExecutors: 2
         retentionStrategy: "always"
