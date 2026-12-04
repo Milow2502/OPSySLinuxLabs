@@ -1,0 +1,7 @@
+count-files (1.0) unstable; urgency=medium
+
+  * Initial release.
+  * count_files.sh: підрахунок звичайних файлів у /etc.
+  * Додано man-сторінку count_files.1.
+
+ -- Serhiienko Oleksii <milow25022006@gmail.com>  Fri, 04 Dec 2026 05:00:00 +0000

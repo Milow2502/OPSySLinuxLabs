@@ -1,0 +1,21 @@
+Source: count-files
+Section: utils
+Priority: optional
+Maintainer: Serhiienko Oleksii <milow25022006@gmail.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Homepage: https://github.com/Milow2502/OPSySLinuxLabs
+Rules-Requires-Root: no
+
+Package: count-files
+Architecture: all
+Depends: ${misc:Depends},
+         bash,
+         coreutils,
+         findutils
+Description: Script to count regular files in /etc
+ A Bash script that counts the number of regular files
+ in the /etc directory, excluding directories and
+ symbolic links.
+ .
+ The package also ships a manual page.

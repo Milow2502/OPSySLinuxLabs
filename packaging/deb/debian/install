@@ -1,0 +1,2 @@
+count_files usr/bin/
+packaging/man/count_files.1 usr/share/man/man1/

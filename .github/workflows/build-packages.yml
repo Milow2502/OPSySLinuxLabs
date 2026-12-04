@@ -1,0 +1,121 @@
+name: Build Packages
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ "v*" ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # ------------------------------------------------------------------
+  # 1. Перевірка скриптів: синтаксис + ShellCheck + реальний запуск
+  # ------------------------------------------------------------------
+  lint:
+    name: Lint & test scripts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install shellcheck
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq shellcheck
+
+      - name: Bash syntax check
+        run: |
+          bash -n count_files.sh
+          bash -n count_files_ext.sh
+          bash -n packaging/rpm/build-rpm.sh
+          bash -n packaging/deb/build-deb.sh
+
+      - name: ShellCheck
+        run: |
+          shellcheck --version
+          shellcheck count_files.sh count_files_ext.sh \
+                     packaging/rpm/build-rpm.sh packaging/deb/build-deb.sh
+
+      - name: Run count_files.sh
+        run: |
+          chmod +x count_files.sh count_files_ext.sh
+          ./count_files.sh
+          ./count_files_ext.sh
+
+  # ------------------------------------------------------------------
+  # 2. Збірка RPM у контейнері Fedora
+  # ------------------------------------------------------------------
+  build-rpm:
+    name: Build RPM (Fedora)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build RPM
+        run: ./packaging/rpm/build-rpm.sh
+
+      - name: Show package info
+        run: |
+          docker run --rm -v "$PWD/dist/rpm":/out:ro fedora:latest \
+            bash -c 'rpm -qip /out/*.rpm && echo "---" && rpm -qlp /out/*.rpm'
+
+      - name: Upload RPM artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rpm-package
+          path: dist/rpm/*.rpm
+          if-no-files-found: error
+
+  # ------------------------------------------------------------------
+  # 3. Збірка DEB у контейнері Ubuntu
+  # ------------------------------------------------------------------
+  build-deb:
+    name: Build DEB (Ubuntu)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build DEB
+        run: ./packaging/deb/build-deb.sh
+
+      - name: Show package info
+        run: |
+          docker run --rm -v "$PWD/dist/deb":/out:ro ubuntu:latest \
+            bash -c 'dpkg -I /out/*.deb && echo "---" && dpkg -c /out/*.deb'
+
+      - name: Upload DEB artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: deb-package
+          path: dist/deb/*.deb
+          if-no-files-found: error
+
+  # ------------------------------------------------------------------
+  # 4. Публікація релізу (лише для тегів v*)
+  # ------------------------------------------------------------------
+  release:
+    name: Publish release
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    needs: [ build-rpm, build-deb ]
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          find dist -type f -name "*.rpm" -o -type f -name "*.deb"
+          gh release create "$TAG" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "count-files $TAG" \
+            --notes "Packages built from $GITHUB_SHA" \
+            $(find dist -type f \( -name "*.rpm" -o -name "*.deb" \))

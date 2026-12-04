@@ -1,0 +1,51 @@
+.TH COUNT_FILES 1 "2026-12-04" "count-files 1.0" "User Commands"
+
+.SH NAME
+count_files \- підрахунок звичайних файлів у директорії /etc
+
+.SH SYNOPSIS
+.B count_files
+
+.SH DESCRIPTION
+.B count_files
+виводить кількість звичайних файлів (regular files) у директорії
+.BR /etc ,
+не враховуючи піддиректорії та символічні посилання.
+
+Підрахунок виконується командою:
+.PP
+.RS
+find /etc \-maxdepth 1 \-type f | wc \-l
+.RE
+
+.SH EXIT STATUS
+.TP
+.B 0
+Успішне виконання.
+.TP
+.B 1
+Директорія
+.B /etc
+недоступна.
+
+.SH EXAMPLES
+.PP
+.RS
+.nf
+$ count_files
+======================================
+Підрахунок файлів у директорії /etc
+======================================
+
+Кількість звичайних файлів: 89
+
+(Директорії та символічні посилання не враховані)
+.fi
+.RE
+
+.SH SEE ALSO
+.BR find (1),
+.BR wc (1)
+
+.SH AUTHOR
+Serhiienko Oleksii, група ПІ-242.
