@@ -20,14 +20,14 @@ using GIT_SSH to set credentials Deploy key (read-only) для OPSySLinuxLabs
 Verifying host key using known hosts file
  > git fetch --tags --force --progress -- git@github.com:Milow2502/OPSySLinuxLabs.git +refs/heads/*:refs/remotes/origin/* # timeout=10
 Avoid second fetch
-Checking out Revision 13fa34bbe92cd49a9585e5bd7a10307b1f6d6478 (refs/remotes/origin/main)
-Commit message: "fix(jenkins): архівувати артефакти до cleanWs (post/always)"
+Checking out Revision 13844e154966b55442ab4084aa25ac61c2620517 (refs/remotes/origin/main)
+Commit message: "docs: звіти lab 6–8, статуси в README, логи збірок"
  > git config remote.origin.url git@github.com:Milow2502/OPSySLinuxLabs.git # timeout=10
  > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
  > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
  > git config core.sparsecheckout # timeout=10
- > git checkout -f 13fa34bbe92cd49a9585e5bd7a10307b1f6d6478 # timeout=10
- > git rev-list --no-walk a483e387b29be03943c148baa20cbed7d3a08476 # timeout=10
+ > git checkout -f 13844e154966b55442ab4084aa25ac61c2620517 # timeout=10
+ > git rev-list --no-walk 13fa34bbe92cd49a9585e5bd7a10307b1f6d6478 # timeout=10
 [Pipeline] }
 [Pipeline] // stage
 [Pipeline] withEnv
@@ -37,274 +37,274 @@ Commit message: "fix(jenkins): архівувати артефакти до clea
 [Pipeline] timestamps
 [Pipeline] {
 [Pipeline] timeout
-[2026-12-04T06:24:37.711Z] Timeout set to expire in 20 min
+[2026-12-04T06:28:57.288Z] Timeout set to expire in 20 min
 [Pipeline] {
 [Pipeline] stage
 [Pipeline] { (Checkout)
 [Pipeline] checkout
-[2026-12-04T06:24:37.789Z] Selected Git installation does not exist. Using Default
-[2026-12-04T06:24:37.789Z] The recommended git tool is: NONE
-[2026-12-04T06:24:37.798Z] using credential github-deploy-key
-[2026-12-04T06:24:37.813Z] Fetching changes from the remote Git repository
-[2026-12-04T06:24:37.805Z]  > git rev-parse --resolve-git-dir /home/jenkins/agent/workspace/OPSySLinuxLabs/.git # timeout=10
-[2026-12-04T06:24:37.819Z]  > git config remote.origin.url git@github.com:Milow2502/OPSySLinuxLabs.git # timeout=10
-[2026-12-04T06:24:37.829Z] Fetching upstream changes from git@github.com:Milow2502/OPSySLinuxLabs.git
-[2026-12-04T06:24:37.829Z]  > git --version # timeout=10
-[2026-12-04T06:24:37.834Z]  > git --version # 'git version 2.47.3'
-[2026-12-04T06:24:37.834Z] using GIT_SSH to set credentials Deploy key (read-only) для OPSySLinuxLabs
-[2026-12-04T06:24:37.836Z] Verifying host key using known hosts file
-[2026-12-04T06:24:37.845Z]  > git fetch --tags --force --progress -- git@github.com:Milow2502/OPSySLinuxLabs.git +refs/heads/*:refs/remotes/origin/* # timeout=10
-[2026-12-04T06:24:39.343Z] Checking out Revision 13fa34bbe92cd49a9585e5bd7a10307b1f6d6478 (refs/remotes/origin/main)
-[2026-12-04T06:24:39.378Z] Commit message: "fix(jenkins): архівувати артефакти до cleanWs (post/always)"
+[2026-12-04T06:28:57.348Z] Selected Git installation does not exist. Using Default
+[2026-12-04T06:28:57.348Z] The recommended git tool is: NONE
+[2026-12-04T06:28:57.355Z] using credential github-deploy-key
+[2026-12-04T06:28:57.364Z] Fetching changes from the remote Git repository
+[2026-12-04T06:28:57.360Z]  > git rev-parse --resolve-git-dir /home/jenkins/agent/workspace/OPSySLinuxLabs/.git # timeout=10
+[2026-12-04T06:28:57.373Z]  > git config remote.origin.url git@github.com:Milow2502/OPSySLinuxLabs.git # timeout=10
+[2026-12-04T06:28:57.380Z] Fetching upstream changes from git@github.com:Milow2502/OPSySLinuxLabs.git
+[2026-12-04T06:28:57.380Z]  > git --version # timeout=10
+[2026-12-04T06:28:57.383Z]  > git --version # 'git version 2.47.3'
+[2026-12-04T06:28:57.383Z] using GIT_SSH to set credentials Deploy key (read-only) для OPSySLinuxLabs
+[2026-12-04T06:28:57.384Z] Verifying host key using known hosts file
+[2026-12-04T06:28:57.396Z]  > git fetch --tags --force --progress -- git@github.com:Milow2502/OPSySLinuxLabs.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-12-04T06:28:59.193Z] Checking out Revision 13844e154966b55442ab4084aa25ac61c2620517 (refs/remotes/origin/main)
+[2026-12-04T06:28:59.210Z] Commit message: "docs: звіти lab 6–8, статуси в README, логи збірок"
 [Pipeline] sh
-[2026-12-04T06:24:39.697Z] + ls -la
-[2026-12-04T06:24:39.697Z] total 56
-[2026-12-04T06:24:39.697Z] drwxr-xr-x 7 jenkins jenkins 4096 Dec  4 06:24 .
-[2026-12-04T06:24:39.697Z] drwxr-xr-x 4 jenkins jenkins 4096 Dec  4 06:23 ..
-[2026-12-04T06:24:39.697Z] drwxr-xr-x 8 jenkins jenkins 4096 Dec  4 06:24 .git
-[2026-12-04T06:24:39.697Z] drwxr-xr-x 3 jenkins jenkins 4096 Dec  4 06:24 .github
-[2026-12-04T06:24:39.697Z] -rw-r--r-- 1 jenkins jenkins  287 Dec  4 06:24 .gitignore
-[2026-12-04T06:24:39.697Z] -rw-r--r-- 1 jenkins jenkins 4074 Dec  4 06:24 Jenkinsfile
-[2026-12-04T06:24:39.698Z] -rw-r--r-- 1 jenkins jenkins 1075 Dec  4 06:24 LICENSE
-[2026-12-04T06:24:39.698Z] -rw-r--r-- 1 jenkins jenkins 3686 Dec  4 06:24 README.md
-[2026-12-04T06:24:39.698Z] -rwxr-xr-x 1 jenkins jenkins 1483 Dec  4 06:24 count_files.sh
-[2026-12-04T06:24:39.698Z] -rwxr-xr-x 1 jenkins jenkins 3811 Dec  4 06:24 count_files_ext.sh
-[2026-12-04T06:24:39.698Z] -rw-r--r-- 1 jenkins jenkins 1640 Dec  4 06:24 docker-compose.yml
-[2026-12-04T06:24:39.698Z] drwxr-xr-x 2 jenkins jenkins 4096 Dec  4 06:24 docs
-[2026-12-04T06:24:39.698Z] drwxr-xr-x 6 jenkins jenkins 4096 Dec  4 06:24 jenkins
-[2026-12-04T06:24:39.698Z] drwxr-xr-x 5 jenkins jenkins 4096 Dec  4 06:24 packaging
+[2026-12-04T06:28:59.190Z]  > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+[2026-12-04T06:28:59.194Z]  > git config core.sparsecheckout # timeout=10
+[2026-12-04T06:28:59.199Z]  > git checkout -f 13844e154966b55442ab4084aa25ac61c2620517 # timeout=10
+[2026-12-04T06:28:59.497Z] + ls -la
+[2026-12-04T06:28:59.497Z] total 60
+[2026-12-04T06:28:59.497Z] drwxr-xr-x 7 jenkins jenkins 4096 Dec  4 06:28 .
+[2026-12-04T06:28:59.497Z] drwxr-xr-x 4 jenkins jenkins 4096 Dec  4 06:28 ..
+[2026-12-04T06:28:59.497Z] drwxr-xr-x 8 jenkins jenkins 4096 Dec  4 06:28 .git
+[2026-12-04T06:28:59.497Z] drwxr-xr-x 3 jenkins jenkins 4096 Dec  4 06:28 .github
+[2026-12-04T06:28:59.497Z] -rw-r--r-- 1 jenkins jenkins  287 Dec  4 06:28 .gitignore
+[2026-12-04T06:28:59.497Z] -rw-r--r-- 1 jenkins jenkins 4074 Dec  4 06:28 Jenkinsfile
+[2026-12-04T06:28:59.497Z] -rw-r--r-- 1 jenkins jenkins 1075 Dec  4 06:28 LICENSE
+[2026-12-04T06:28:59.497Z] -rw-r--r-- 1 jenkins jenkins 4391 Dec  4 06:28 README.md
+[2026-12-04T06:28:59.497Z] -rwxr-xr-x 1 jenkins jenkins 1483 Dec  4 06:28 count_files.sh
+[2026-12-04T06:28:59.497Z] -rwxr-xr-x 1 jenkins jenkins 3811 Dec  4 06:28 count_files_ext.sh
+[2026-12-04T06:28:59.497Z] -rw-r--r-- 1 jenkins jenkins 1640 Dec  4 06:28 docker-compose.yml
+[2026-12-04T06:28:59.497Z] drwxr-xr-x 2 jenkins jenkins 4096 Dec  4 06:28 docs
+[2026-12-04T06:28:59.497Z] drwxr-xr-x 6 jenkins jenkins 4096 Dec  4 06:28 jenkins
+[2026-12-04T06:28:59.497Z] drwxr-xr-x 5 jenkins jenkins 4096 Dec  4 06:28 packaging
 [Pipeline] }
 [Pipeline] // stage
 [Pipeline] stage
 [Pipeline] { (Lint)
 [Pipeline] sh
-[2026-12-04T06:24:39.330Z]  > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
-[2026-12-04T06:24:39.347Z]  > git config core.sparsecheckout # timeout=10
-[2026-12-04T06:24:39.354Z]  > git checkout -f 13fa34bbe92cd49a9585e5bd7a10307b1f6d6478 # timeout=10
-[2026-12-04T06:24:40.081Z] + bash -n count_files.sh
-[2026-12-04T06:24:40.081Z] + bash -n count_files_ext.sh
-[2026-12-04T06:24:40.081Z] + bash -n packaging/rpm/build-rpm.sh
-[2026-12-04T06:24:40.081Z] + bash -n packaging/deb/build-deb.sh
-[2026-12-04T06:24:40.081Z] + shellcheck count_files.sh count_files_ext.sh packaging/rpm/build-rpm.sh packaging/deb/build-deb.sh
+[2026-12-04T06:28:59.871Z] + bash -n count_files.sh
+[2026-12-04T06:28:59.871Z] + bash -n count_files_ext.sh
+[2026-12-04T06:28:59.871Z] + bash -n packaging/rpm/build-rpm.sh
+[2026-12-04T06:28:59.871Z] + bash -n packaging/deb/build-deb.sh
+[2026-12-04T06:28:59.871Z] + shellcheck count_files.sh count_files_ext.sh packaging/rpm/build-rpm.sh packaging/deb/build-deb.sh
 [Pipeline] }
 [Pipeline] // stage
 [Pipeline] stage
 [Pipeline] { (Test Script)
 [Pipeline] sh
-[2026-12-04T06:24:40.519Z] + chmod +x count_files.sh count_files_ext.sh
-[2026-12-04T06:24:40.520Z] + ./count_files.sh
-[2026-12-04T06:24:40.520Z] ======================================
-[2026-12-04T06:24:40.520Z] Підрахунок файлів у директорії /etc
-[2026-12-04T06:24:40.520Z] ======================================
-[2026-12-04T06:24:40.520Z] 
-[2026-12-04T06:24:40.520Z] Кількість звичайних файлів: 54
-[2026-12-04T06:24:40.520Z] 
-[2026-12-04T06:24:40.520Z] (Директорії та символічні посилання не враховані)
-[2026-12-04T06:24:40.520Z] + ./count_files_ext.sh
-[2026-12-04T06:24:40.520Z] ==================================================
-[2026-12-04T06:24:40.520Z]  Статистика директорії: /etc
-[2026-12-04T06:24:40.520Z]  Режим: без рекурсії
-[2026-12-04T06:24:40.520Z] ==================================================
-[2026-12-04T06:24:40.520Z]   Звичайні файли:      54
-[2026-12-04T06:24:40.520Z]   Директорії:          40
-[2026-12-04T06:24:40.520Z]   Символічні посилання: 4
-[2026-12-04T06:24:40.520Z]   Загальний розмір:    180KB (184028 байт)
-[2026-12-04T06:24:40.520Z] --------------------------------------------------
+[2026-12-04T06:29:00.231Z] + chmod +x count_files.sh count_files_ext.sh
+[2026-12-04T06:29:00.231Z] + ./count_files.sh
+[2026-12-04T06:29:00.231Z] ======================================
+[2026-12-04T06:29:00.231Z] Підрахунок файлів у директорії /etc
+[2026-12-04T06:29:00.231Z] ======================================
+[2026-12-04T06:29:00.231Z] 
+[2026-12-04T06:29:00.231Z] Кількість звичайних файлів: 54
+[2026-12-04T06:29:00.231Z] 
+[2026-12-04T06:29:00.231Z] (Директорії та символічні посилання не враховані)
+[2026-12-04T06:29:00.231Z] + ./count_files_ext.sh
+[2026-12-04T06:29:00.231Z] ==================================================
+[2026-12-04T06:29:00.231Z]  Статистика директорії: /etc
+[2026-12-04T06:29:00.231Z]  Режим: без рекурсії
+[2026-12-04T06:29:00.231Z] ==================================================
+[2026-12-04T06:29:00.231Z]   Звичайні файли:      54
+[2026-12-04T06:29:00.231Z]   Директорії:          40
+[2026-12-04T06:29:00.231Z]   Символічні посилання: 4
+[2026-12-04T06:29:00.231Z]   Загальний розмір:    180KB (184028 байт)
+[2026-12-04T06:29:00.232Z] --------------------------------------------------
 [Pipeline] }
 [Pipeline] // stage
 [Pipeline] stage
 [Pipeline] { (Build RPM)
 [Pipeline] sh
-[2026-12-04T06:24:40.894Z] + rm -rf /home/jenkins/rpmbuild
-[2026-12-04T06:24:40.895Z] + mkdir -p /home/jenkins/rpmbuild/BUILD /home/jenkins/rpmbuild/RPMS/noarch /home/jenkins/rpmbuild/SOURCES /home/jenkins/rpmbuild/SPECS /home/jenkins/rpmbuild/SRPMS
-[2026-12-04T06:24:40.895Z] + mkdir -p /home/jenkins/rpmbuild/SOURCES/count-files-1.0
-[2026-12-04T06:24:40.895Z] + cp count_files.sh packaging/man/count_files.1 /home/jenkins/rpmbuild/SOURCES/count-files-1.0/
-[2026-12-04T06:24:40.895Z] + tar -C /home/jenkins/rpmbuild/SOURCES -czf /home/jenkins/rpmbuild/SOURCES/count-files-1.0.tar.gz count-files-1.0
-[2026-12-04T06:24:40.895Z] + cp packaging/rpm/count-files.spec /home/jenkins/rpmbuild/SPECS/
-[2026-12-04T06:24:40.895Z] + rpmbuild -ba /home/jenkins/rpmbuild/SPECS/count-files.spec
-[2026-12-04T06:24:40.895Z] Building target platforms: noarch
-[2026-12-04T06:24:40.895Z] Building for target noarch
-[2026-12-04T06:24:40.895Z] error: Unable to open sqlite database /var/lib/rpm/rpmdb.sqlite: unable to open database file
-[2026-12-04T06:24:40.895Z] error: cannot open Packages index using sqlite - Operation not permitted (1)
-[2026-12-04T06:24:40.895Z] error: cannot open Packages database in /var/lib/rpm
-[2026-12-04T06:24:40.895Z] Executing(%mkbuilddir): /bin/sh -e /var/tmp/rpm-tmp.6ysmrP
-[2026-12-04T06:24:40.895Z] Executing(%prep): /bin/sh -e /var/tmp/rpm-tmp.KXeFM3
-[2026-12-04T06:24:40.895Z] + umask 022
-[2026-12-04T06:24:40.895Z] + cd /home/jenkins/rpmbuild/BUILD/count-files-1.0-build
-[2026-12-04T06:24:40.895Z] + cd /home/jenkins/rpmbuild/BUILD/count-files-1.0-build
-[2026-12-04T06:24:40.895Z] + rm -rf count-files-1.0
-[2026-12-04T06:24:40.895Z] + /usr/lib/rpm/rpmuncompress -x /home/jenkins/rpmbuild/SOURCES/count-files-1.0.tar.gz
-[2026-12-04T06:24:40.895Z] + STATUS=0
-[2026-12-04T06:24:40.895Z] + [ 0 -ne 0 ]
-[2026-12-04T06:24:40.895Z] + cd count-files-1.0
-[2026-12-04T06:24:40.895Z] + /usr/bin/chmod -Rf a+rX,u+w,g-w,o-w .
-[2026-12-04T06:24:40.895Z] + RPM_EC=0
-[2026-12-04T06:24:40.895Z] + jobs -p
-[2026-12-04T06:24:40.895Z] + exit 0
-[2026-12-04T06:24:40.895Z] Executing(%install): /bin/sh -e /var/tmp/rpm-tmp.dUiBV0
-[2026-12-04T06:24:40.895Z] + umask 022
-[2026-12-04T06:24:40.895Z] + cd /home/jenkins/rpmbuild/BUILD/count-files-1.0-build
-[2026-12-04T06:24:40.895Z] + /usr/bin/rm -rf /home/jenkins/rpmbuild/BUILD/count-files-1.0-build/BUILDROOT
-[2026-12-04T06:24:40.895Z] + /usr/bin/mkdir -p /home/jenkins/rpmbuild/BUILD/count-files-1.0-build
-[2026-12-04T06:24:40.895Z] + /usr/bin/mkdir /home/jenkins/rpmbuild/BUILD/count-files-1.0-build/BUILDROOT
-[2026-12-04T06:24:40.895Z] + cd count-files-1.0
-[2026-12-04T06:24:40.895Z] + mkdir -p /home/jenkins/rpmbuild/BUILD/count-files-1.0-build/BUILDROOT/usr/bin
-[2026-12-04T06:24:40.895Z] + mkdir -p /home/jenkins/rpmbuild/BUILD/count-files-1.0-build/BUILDROOT/usr/share/man/man1
-[2026-12-04T06:24:40.895Z] + install -m 755 count_files.sh /home/jenkins/rpmbuild/BUILD/count-files-1.0-build/BUILDROOT/usr/bin/count_files
-[2026-12-04T06:24:40.895Z] + install -m 644 count_files.1 /home/jenkins/rpmbuild/BUILD/count-files-1.0-build/BUILDROOT/usr/share/man/man1/count_files.1
-[2026-12-04T06:24:40.895Z] + /usr/lib/rpm/brp-compress /usr
-[2026-12-04T06:24:40.895Z] + /usr/lib/rpm/brp-elfperms
-[2026-12-04T06:24:40.895Z] + /usr/lib/rpm/brp-strip /usr/bin/strip
-[2026-12-04T06:24:40.896Z] + /usr/lib/rpm/brp-strip-static-archive /usr/bin/strip
-[2026-12-04T06:24:40.896Z] + /usr/lib/rpm/brp-strip-comment-note /usr/bin/strip /usr/bin/objdump
-[2026-12-04T06:24:40.896Z] + /usr/lib/rpm/brp-remove-la-files
-[2026-12-04T06:24:40.896Z] Processing files: count-files-1.0-1.noarch
-[2026-12-04T06:24:40.896Z] Provides: count-files = 1.0-1
-[2026-12-04T06:24:40.896Z] Requires(interp): /bin/sh
-[2026-12-04T06:24:40.896Z] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
-[2026-12-04T06:24:40.896Z] Requires(post): /bin/sh
-[2026-12-04T06:24:40.896Z] Requires: /bin/bash
-[2026-12-04T06:24:40.896Z] Checking for unpackaged file(s): /usr/lib/rpm/check-files /home/jenkins/rpmbuild/BUILD/count-files-1.0-build/BUILDROOT
-[2026-12-04T06:24:40.896Z] Wrote: /home/jenkins/rpmbuild/SRPMS/count-files-1.0-1.src.rpm
-[2026-12-04T06:24:40.896Z] Wrote: /home/jenkins/rpmbuild/RPMS/noarch/count-files-1.0-1.noarch.rpm
-[2026-12-04T06:24:40.896Z] Executing(rmbuild): /bin/sh -e /var/tmp/rpm-tmp.8kdPx7
-[2026-12-04T06:24:40.896Z] + umask 022
-[2026-12-04T06:24:40.896Z] + cd /home/jenkins/rpmbuild/BUILD/count-files-1.0-build
-[2026-12-04T06:24:40.896Z] + test -d /home/jenkins/rpmbuild/BUILD/count-files-1.0-build
-[2026-12-04T06:24:40.896Z] + /usr/bin/chmod -Rf a+rX,u+w,g-w,o-w /home/jenkins/rpmbuild/BUILD/count-files-1.0-build
-[2026-12-04T06:24:40.896Z] + rm -rf /home/jenkins/rpmbuild/BUILD/count-files-1.0-build
-[2026-12-04T06:24:40.896Z] + RPM_EC=0
-[2026-12-04T06:24:40.896Z] + jobs -p
-[2026-12-04T06:24:40.896Z] + exit 0
-[2026-12-04T06:24:40.896Z] + mkdir -p dist/rpm
-[2026-12-04T06:24:40.896Z] + cp /home/jenkins/rpmbuild/RPMS/noarch/count-files-1.0-1.noarch.rpm dist/rpm/
-[2026-12-04T06:24:40.896Z] + rpm -qip dist/rpm/count-files-1.0-1.noarch.rpm
-[2026-12-04T06:24:40.896Z] error: Unable to open sqlite database /var/lib/rpm/rpmdb.sqlite: unable to open database file
-[2026-12-04T06:24:40.896Z] error: cannot open Packages index using sqlite - Operation not permitted (1)
-[2026-12-04T06:24:40.896Z] error: cannot open Packages database in /var/lib/rpm
-[2026-12-04T06:24:40.896Z] Name        : count-files
-[2026-12-04T06:24:40.896Z] Version     : 1.0
-[2026-12-04T06:24:40.896Z] Release     : 1
-[2026-12-04T06:24:40.896Z] Architecture: noarch
-[2026-12-04T06:24:40.896Z] Install Date: (not installed)
-[2026-12-04T06:24:40.896Z] Group       : Unspecified
-[2026-12-04T06:24:40.896Z] Size        : 2039
-[2026-12-04T06:24:40.896Z] License     : MIT
-[2026-12-04T06:24:40.896Z] Signature   : (none)
-[2026-12-04T06:24:40.896Z] Source RPM  : count-files-1.0-1.src.rpm
-[2026-12-04T06:24:40.896Z] Build Date  : Fri Dec  4 06:24:40 2026
-[2026-12-04T06:24:40.896Z] Build Host  : c72300e81946
-[2026-12-04T06:24:40.896Z] URL         : https://github.com/Milow2502/OPSySLinuxLabs
-[2026-12-04T06:24:40.896Z] Summary     : Script to count regular files in /etc
-[2026-12-04T06:24:40.896Z] Description :
-[2026-12-04T06:24:40.896Z] A Bash script that counts the number of regular files
-[2026-12-04T06:24:40.896Z] in the /etc directory, excluding directories and symbolic links.
-[2026-12-04T06:24:40.896Z] The package also ships a manual page.
+[2026-12-04T06:29:00.572Z] + rm -rf /home/jenkins/rpmbuild
+[2026-12-04T06:29:00.572Z] + mkdir -p /home/jenkins/rpmbuild/BUILD /home/jenkins/rpmbuild/RPMS/noarch /home/jenkins/rpmbuild/SOURCES /home/jenkins/rpmbuild/SPECS /home/jenkins/rpmbuild/SRPMS
+[2026-12-04T06:29:00.572Z] + mkdir -p /home/jenkins/rpmbuild/SOURCES/count-files-1.0
+[2026-12-04T06:29:00.572Z] + cp count_files.sh packaging/man/count_files.1 /home/jenkins/rpmbuild/SOURCES/count-files-1.0/
+[2026-12-04T06:29:00.572Z] + tar -C /home/jenkins/rpmbuild/SOURCES -czf /home/jenkins/rpmbuild/SOURCES/count-files-1.0.tar.gz count-files-1.0
+[2026-12-04T06:29:00.572Z] + cp packaging/rpm/count-files.spec /home/jenkins/rpmbuild/SPECS/
+[2026-12-04T06:29:00.572Z] + rpmbuild -ba /home/jenkins/rpmbuild/SPECS/count-files.spec
+[2026-12-04T06:29:00.572Z] Building target platforms: noarch
+[2026-12-04T06:29:00.572Z] Building for target noarch
+[2026-12-04T06:29:00.572Z] error: Unable to open sqlite database /var/lib/rpm/rpmdb.sqlite: unable to open database file
+[2026-12-04T06:29:00.572Z] error: cannot open Packages index using sqlite - Operation not permitted (1)
+[2026-12-04T06:29:00.572Z] error: cannot open Packages database in /var/lib/rpm
+[2026-12-04T06:29:00.572Z] Executing(%mkbuilddir): /bin/sh -e /var/tmp/rpm-tmp.Hi0Ioh
+[2026-12-04T06:29:00.572Z] Executing(%prep): /bin/sh -e /var/tmp/rpm-tmp.umo1Qt
+[2026-12-04T06:29:00.572Z] + umask 022
+[2026-12-04T06:29:00.572Z] + cd /home/jenkins/rpmbuild/BUILD/count-files-1.0-build
+[2026-12-04T06:29:00.572Z] + cd /home/jenkins/rpmbuild/BUILD/count-files-1.0-build
+[2026-12-04T06:29:00.572Z] + rm -rf count-files-1.0
+[2026-12-04T06:29:00.572Z] + /usr/lib/rpm/rpmuncompress -x /home/jenkins/rpmbuild/SOURCES/count-files-1.0.tar.gz
+[2026-12-04T06:29:00.572Z] + STATUS=0
+[2026-12-04T06:29:00.572Z] + [ 0 -ne 0 ]
+[2026-12-04T06:29:00.572Z] + cd count-files-1.0
+[2026-12-04T06:29:00.572Z] + /usr/bin/chmod -Rf a+rX,u+w,g-w,o-w .
+[2026-12-04T06:29:00.572Z] + RPM_EC=0
+[2026-12-04T06:29:00.572Z] + jobs -p
+[2026-12-04T06:29:00.572Z] + exit 0
+[2026-12-04T06:29:00.572Z] Executing(%install): /bin/sh -e /var/tmp/rpm-tmp.lni1Nc
+[2026-12-04T06:29:00.572Z] + umask 022
+[2026-12-04T06:29:00.572Z] + cd /home/jenkins/rpmbuild/BUILD/count-files-1.0-build
+[2026-12-04T06:29:00.572Z] + /usr/bin/rm -rf /home/jenkins/rpmbuild/BUILD/count-files-1.0-build/BUILDROOT
+[2026-12-04T06:29:00.572Z] + /usr/bin/mkdir -p /home/jenkins/rpmbuild/BUILD/count-files-1.0-build
+[2026-12-04T06:29:00.572Z] + /usr/bin/mkdir /home/jenkins/rpmbuild/BUILD/count-files-1.0-build/BUILDROOT
+[2026-12-04T06:29:00.572Z] + cd count-files-1.0
+[2026-12-04T06:29:00.572Z] + mkdir -p /home/jenkins/rpmbuild/BUILD/count-files-1.0-build/BUILDROOT/usr/bin
+[2026-12-04T06:29:00.572Z] + mkdir -p /home/jenkins/rpmbuild/BUILD/count-files-1.0-build/BUILDROOT/usr/share/man/man1
+[2026-12-04T06:29:00.573Z] + install -m 755 count_files.sh /home/jenkins/rpmbuild/BUILD/count-files-1.0-build/BUILDROOT/usr/bin/count_files
+[2026-12-04T06:29:00.573Z] + install -m 644 count_files.1 /home/jenkins/rpmbuild/BUILD/count-files-1.0-build/BUILDROOT/usr/share/man/man1/count_files.1
+[2026-12-04T06:29:00.573Z] + /usr/lib/rpm/brp-compress /usr
+[2026-12-04T06:29:00.573Z] + /usr/lib/rpm/brp-elfperms
+[2026-12-04T06:29:00.573Z] + /usr/lib/rpm/brp-strip /usr/bin/strip
+[2026-12-04T06:29:00.573Z] + /usr/lib/rpm/brp-strip-static-archive /usr/bin/strip
+[2026-12-04T06:29:00.573Z] + /usr/lib/rpm/brp-strip-comment-note /usr/bin/strip /usr/bin/objdump
+[2026-12-04T06:29:00.573Z] + /usr/lib/rpm/brp-remove-la-files
+[2026-12-04T06:29:00.573Z] Processing files: count-files-1.0-1.noarch
+[2026-12-04T06:29:00.573Z] Provides: count-files = 1.0-1
+[2026-12-04T06:29:00.573Z] Requires(interp): /bin/sh
+[2026-12-04T06:29:00.573Z] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[2026-12-04T06:29:00.573Z] Requires(post): /bin/sh
+[2026-12-04T06:29:00.573Z] Requires: /bin/bash
+[2026-12-04T06:29:00.573Z] Checking for unpackaged file(s): /usr/lib/rpm/check-files /home/jenkins/rpmbuild/BUILD/count-files-1.0-build/BUILDROOT
+[2026-12-04T06:29:00.573Z] Wrote: /home/jenkins/rpmbuild/SRPMS/count-files-1.0-1.src.rpm
+[2026-12-04T06:29:00.573Z] Wrote: /home/jenkins/rpmbuild/RPMS/noarch/count-files-1.0-1.noarch.rpm
+[2026-12-04T06:29:00.573Z] Executing(rmbuild): /bin/sh -e /var/tmp/rpm-tmp.SwJ486
+[2026-12-04T06:29:00.573Z] + umask 022
+[2026-12-04T06:29:00.573Z] + cd /home/jenkins/rpmbuild/BUILD/count-files-1.0-build
+[2026-12-04T06:29:00.573Z] + test -d /home/jenkins/rpmbuild/BUILD/count-files-1.0-build
+[2026-12-04T06:29:00.573Z] + /usr/bin/chmod -Rf a+rX,u+w,g-w,o-w /home/jenkins/rpmbuild/BUILD/count-files-1.0-build
+[2026-12-04T06:29:00.573Z] + rm -rf /home/jenkins/rpmbuild/BUILD/count-files-1.0-build
+[2026-12-04T06:29:00.573Z] + RPM_EC=0
+[2026-12-04T06:29:00.573Z] + jobs -p
+[2026-12-04T06:29:00.573Z] + exit 0
+[2026-12-04T06:29:00.573Z] + mkdir -p dist/rpm
+[2026-12-04T06:29:00.573Z] + cp /home/jenkins/rpmbuild/RPMS/noarch/count-files-1.0-1.noarch.rpm dist/rpm/
+[2026-12-04T06:29:00.573Z] + rpm -qip dist/rpm/count-files-1.0-1.noarch.rpm
+[2026-12-04T06:29:00.573Z] error: Unable to open sqlite database /var/lib/rpm/rpmdb.sqlite: unable to open database file
+[2026-12-04T06:29:00.573Z] error: cannot open Packages index using sqlite - Operation not permitted (1)
+[2026-12-04T06:29:00.573Z] error: cannot open Packages database in /var/lib/rpm
+[2026-12-04T06:29:00.573Z] Name        : count-files
+[2026-12-04T06:29:00.573Z] Version     : 1.0
+[2026-12-04T06:29:00.573Z] Release     : 1
+[2026-12-04T06:29:00.573Z] Architecture: noarch
+[2026-12-04T06:29:00.573Z] Install Date: (not installed)
+[2026-12-04T06:29:00.573Z] Group       : Unspecified
+[2026-12-04T06:29:00.573Z] Size        : 2039
+[2026-12-04T06:29:00.573Z] License     : MIT
+[2026-12-04T06:29:00.573Z] Signature   : (none)
+[2026-12-04T06:29:00.573Z] Source RPM  : count-files-1.0-1.src.rpm
+[2026-12-04T06:29:00.573Z] Build Date  : Fri Dec  4 06:29:00 2026
+[2026-12-04T06:29:00.573Z] Build Host  : c72300e81946
+[2026-12-04T06:29:00.573Z] URL         : https://github.com/Milow2502/OPSySLinuxLabs
+[2026-12-04T06:29:00.573Z] Summary     : Script to count regular files in /etc
+[2026-12-04T06:29:00.573Z] Description :
+[2026-12-04T06:29:00.573Z] A Bash script that counts the number of regular files
+[2026-12-04T06:29:00.573Z] in the /etc directory, excluding directories and symbolic links.
+[2026-12-04T06:29:00.573Z] The package also ships a manual page.
 [Pipeline] }
 [Pipeline] // stage
 [Pipeline] stage
 [Pipeline] { (Build DEB)
 [Pipeline] sh
-[2026-12-04T06:24:41.323Z] + rm -rf build
-[2026-12-04T06:24:41.323Z] + mkdir -p build/count-files-1.0
-[2026-12-04T06:24:41.323Z] + cd build/count-files-1.0
-[2026-12-04T06:24:41.323Z] + cp ../../count_files.sh count_files
-[2026-12-04T06:24:41.323Z] + mkdir -p packaging/man
-[2026-12-04T06:24:41.323Z] + cp ../../packaging/man/count_files.1 packaging/man/
-[2026-12-04T06:24:41.323Z] + cp -r ../../packaging/deb/debian debian
-[2026-12-04T06:24:41.323Z] + chmod +x debian/rules
-[2026-12-04T06:24:41.323Z] + dpkg-buildpackage -us -uc -b
-[2026-12-04T06:24:41.323Z] dpkg-buildpackage: info: source package count-files
-[2026-12-04T06:24:41.323Z] dpkg-buildpackage: info: source version 1.0
-[2026-12-04T06:24:41.323Z] dpkg-buildpackage: info: source distribution unstable
-[2026-12-04T06:24:41.323Z] dpkg-buildpackage: info: source changed by Serhiienko Oleksii <milow25022006@gmail.com>
-[2026-12-04T06:24:41.323Z]  dpkg-source --before-build .
-[2026-12-04T06:24:41.323Z] dpkg-buildpackage: info: host architecture amd64
-[2026-12-04T06:24:41.323Z]  debian/rules clean
-[2026-12-04T06:24:41.323Z] dh clean
-[2026-12-04T06:24:41.581Z]    dh_clean
-[2026-12-04T06:24:41.581Z]  debian/rules binary
-[2026-12-04T06:24:41.581Z] dh binary
-[2026-12-04T06:24:41.581Z]    dh_update_autotools_config
-[2026-12-04T06:24:41.581Z]    dh_autoreconf
-[2026-12-04T06:24:41.581Z]    create-stamp debian/debhelper-build-stamp
-[2026-12-04T06:24:41.581Z]    dh_prep
-[2026-12-04T06:24:41.841Z]    dh_auto_install --destdir=debian/count-files/
-[2026-12-04T06:24:41.841Z]    dh_install
-[2026-12-04T06:24:41.841Z]    dh_installdocs
-[2026-12-04T06:24:41.841Z]    dh_installchangelogs
-[2026-12-04T06:24:41.841Z]    dh_installman
-[2026-12-04T06:24:42.101Z]    dh_perl
-[2026-12-04T06:24:42.102Z]    dh_link
-[2026-12-04T06:24:42.102Z]    dh_strip_nondeterminism
-[2026-12-04T06:24:42.102Z]    dh_compress
-[2026-12-04T06:24:42.102Z]    dh_fixperms
-[2026-12-04T06:24:42.102Z]    dh_missing
-[2026-12-04T06:24:42.102Z]    dh_installdeb
-[2026-12-04T06:24:42.365Z]    dh_gencontrol
-[2026-12-04T06:24:42.365Z]    dh_md5sums
-[2026-12-04T06:24:42.365Z]    dh_builddeb
-[2026-12-04T06:24:42.365Z] dpkg-deb: building package 'count-files' in '../count-files_1.0_all.deb'.
-[2026-12-04T06:24:42.365Z]  dpkg-genbuildinfo --build=binary -O../count-files_1.0_amd64.buildinfo
-[2026-12-04T06:24:42.626Z]  dpkg-genchanges --build=binary -O../count-files_1.0_amd64.changes
-[2026-12-04T06:24:42.626Z] dpkg-genchanges: info: binary-only upload (no source code included)
-[2026-12-04T06:24:42.626Z]  dpkg-source --after-build .
-[2026-12-04T06:24:42.890Z] dpkg-buildpackage: info: binary-only upload (no source included)
-[2026-12-04T06:24:42.891Z] + cd ../..
-[2026-12-04T06:24:42.891Z] + mkdir -p dist/deb
-[2026-12-04T06:24:42.891Z] + mv build/count-files_1.0_all.deb dist/deb/
-[2026-12-04T06:24:42.891Z] + dpkg -I dist/deb/count-files_1.0_all.deb
-[2026-12-04T06:24:42.891Z]  new Debian package, version 2.0.
-[2026-12-04T06:24:42.891Z]  size 3468 bytes: control archive=704 bytes.
-[2026-12-04T06:24:42.891Z]      467 bytes,    15 lines      control
-[2026-12-04T06:24:42.891Z]      267 bytes,     4 lines      md5sums
-[2026-12-04T06:24:42.891Z]  Package: count-files
-[2026-12-04T06:24:42.891Z]  Version: 1.0
-[2026-12-04T06:24:42.891Z]  Architecture: all
-[2026-12-04T06:24:42.891Z]  Maintainer: Serhiienko Oleksii <milow25022006@gmail.com>
-[2026-12-04T06:24:42.891Z]  Installed-Size: 15
-[2026-12-04T06:24:42.891Z]  Depends: bash, coreutils, findutils
-[2026-12-04T06:24:42.891Z]  Section: utils
-[2026-12-04T06:24:42.891Z]  Priority: optional
-[2026-12-04T06:24:42.891Z]  Homepage: https://github.com/Milow2502/OPSySLinuxLabs
-[2026-12-04T06:24:42.891Z]  Description: Script to count regular files in /etc
-[2026-12-04T06:24:42.891Z]   A Bash script that counts the number of regular files
-[2026-12-04T06:24:42.891Z]   in the /etc directory, excluding directories and
-[2026-12-04T06:24:42.891Z]   symbolic links.
-[2026-12-04T06:24:42.891Z]   .
-[2026-12-04T06:24:42.891Z]   The package also ships a manual page.
+[2026-12-04T06:29:01.052Z] + rm -rf build
+[2026-12-04T06:29:01.052Z] + mkdir -p build/count-files-1.0
+[2026-12-04T06:29:01.052Z] + cd build/count-files-1.0
+[2026-12-04T06:29:01.052Z] + cp ../../count_files.sh count_files
+[2026-12-04T06:29:01.052Z] + mkdir -p packaging/man
+[2026-12-04T06:29:01.052Z] + cp ../../packaging/man/count_files.1 packaging/man/
+[2026-12-04T06:29:01.052Z] + cp -r ../../packaging/deb/debian debian
+[2026-12-04T06:29:01.052Z] + chmod +x debian/rules
+[2026-12-04T06:29:01.052Z] + dpkg-buildpackage -us -uc -b
+[2026-12-04T06:29:01.052Z] dpkg-buildpackage: info: source package count-files
+[2026-12-04T06:29:01.052Z] dpkg-buildpackage: info: source version 1.0
+[2026-12-04T06:29:01.052Z] dpkg-buildpackage: info: source distribution unstable
+[2026-12-04T06:29:01.052Z] dpkg-buildpackage: info: source changed by Serhiienko Oleksii <milow25022006@gmail.com>
+[2026-12-04T06:29:01.052Z]  dpkg-source --before-build .
+[2026-12-04T06:29:01.052Z] dpkg-buildpackage: info: host architecture amd64
+[2026-12-04T06:29:01.308Z]  debian/rules clean
+[2026-12-04T06:29:01.308Z] dh clean
+[2026-12-04T06:29:01.308Z]    dh_clean
+[2026-12-04T06:29:01.308Z]  debian/rules binary
+[2026-12-04T06:29:01.308Z] dh binary
+[2026-12-04T06:29:01.308Z]    dh_update_autotools_config
+[2026-12-04T06:29:01.308Z]    dh_autoreconf
+[2026-12-04T06:29:01.308Z]    create-stamp debian/debhelper-build-stamp
+[2026-12-04T06:29:01.308Z]    dh_prep
+[2026-12-04T06:29:01.564Z]    dh_auto_install --destdir=debian/count-files/
+[2026-12-04T06:29:01.564Z]    dh_install
+[2026-12-04T06:29:01.564Z]    dh_installdocs
+[2026-12-04T06:29:01.564Z]    dh_installchangelogs
+[2026-12-04T06:29:01.564Z]    dh_installman
+[2026-12-04T06:29:01.821Z]    dh_perl
+[2026-12-04T06:29:01.821Z]    dh_link
+[2026-12-04T06:29:01.821Z]    dh_strip_nondeterminism
+[2026-12-04T06:29:01.821Z]    dh_compress
+[2026-12-04T06:29:01.821Z]    dh_fixperms
+[2026-12-04T06:29:01.821Z]    dh_missing
+[2026-12-04T06:29:01.821Z]    dh_installdeb
+[2026-12-04T06:29:02.081Z]    dh_gencontrol
+[2026-12-04T06:29:02.081Z]    dh_md5sums
+[2026-12-04T06:29:02.081Z]    dh_builddeb
+[2026-12-04T06:29:02.081Z] dpkg-deb: building package 'count-files' in '../count-files_1.0_all.deb'.
+[2026-12-04T06:29:02.081Z]  dpkg-genbuildinfo --build=binary -O../count-files_1.0_amd64.buildinfo
+[2026-12-04T06:29:02.338Z]  dpkg-genchanges --build=binary -O../count-files_1.0_amd64.changes
+[2026-12-04T06:29:02.338Z] dpkg-genchanges: info: binary-only upload (no source code included)
+[2026-12-04T06:29:02.338Z]  dpkg-source --after-build .
+[2026-12-04T06:29:02.338Z] dpkg-buildpackage: info: binary-only upload (no source included)
+[2026-12-04T06:29:02.338Z] + cd ../..
+[2026-12-04T06:29:02.338Z] + mkdir -p dist/deb
+[2026-12-04T06:29:02.338Z] + mv build/count-files_1.0_all.deb dist/deb/
+[2026-12-04T06:29:02.338Z] + dpkg -I dist/deb/count-files_1.0_all.deb
+[2026-12-04T06:29:02.338Z]  new Debian package, version 2.0.
+[2026-12-04T06:29:02.338Z]  size 3468 bytes: control archive=704 bytes.
+[2026-12-04T06:29:02.338Z]      467 bytes,    15 lines      control
+[2026-12-04T06:29:02.338Z]      267 bytes,     4 lines      md5sums
+[2026-12-04T06:29:02.338Z]  Package: count-files
+[2026-12-04T06:29:02.338Z]  Version: 1.0
+[2026-12-04T06:29:02.338Z]  Architecture: all
+[2026-12-04T06:29:02.338Z]  Maintainer: Serhiienko Oleksii <milow25022006@gmail.com>
+[2026-12-04T06:29:02.338Z]  Installed-Size: 15
+[2026-12-04T06:29:02.338Z]  Depends: bash, coreutils, findutils
+[2026-12-04T06:29:02.338Z]  Section: utils
+[2026-12-04T06:29:02.338Z]  Priority: optional
+[2026-12-04T06:29:02.338Z]  Homepage: https://github.com/Milow2502/OPSySLinuxLabs
+[2026-12-04T06:29:02.338Z]  Description: Script to count regular files in /etc
+[2026-12-04T06:29:02.338Z]   A Bash script that counts the number of regular files
+[2026-12-04T06:29:02.338Z]   in the /etc directory, excluding directories and
+[2026-12-04T06:29:02.338Z]   symbolic links.
+[2026-12-04T06:29:02.338Z]   .
+[2026-12-04T06:29:02.338Z]   The package also ships a manual page.
 [Pipeline] }
 [Pipeline] // stage
 [Pipeline] stage
 [Pipeline] { (Verify Packages)
 [Pipeline] sh
-[2026-12-04T06:24:43.258Z] + ls -lh dist/rpm dist/deb
-[2026-12-04T06:24:43.258Z] dist/deb:
-[2026-12-04T06:24:43.258Z] total 4.0K
-[2026-12-04T06:24:43.258Z] -rw-r--r-- 1 jenkins jenkins 3.4K Dec  4 06:24 count-files_1.0_all.deb
-[2026-12-04T06:24:43.258Z] 
-[2026-12-04T06:24:43.258Z] dist/rpm:
-[2026-12-04T06:24:43.258Z] total 12K
-[2026-12-04T06:24:43.258Z] -rw-r--r-- 1 jenkins jenkins 8.2K Dec  4 06:24 count-files-1.0-1.noarch.rpm
-[2026-12-04T06:24:43.258Z] + rpm -qlp dist/rpm/count-files-1.0-1.noarch.rpm
-[2026-12-04T06:24:43.258Z] error: Unable to open sqlite database /var/lib/rpm/rpmdb.sqlite: unable to open database file
-[2026-12-04T06:24:43.258Z] error: cannot open Packages index using sqlite - Operation not permitted (1)
-[2026-12-04T06:24:43.258Z] error: cannot open Packages database in /var/lib/rpm
-[2026-12-04T06:24:43.258Z] /usr/bin/count_files
-[2026-12-04T06:24:43.258Z] /usr/share/man/man1/count_files.1.gz
-[2026-12-04T06:24:43.258Z] + dpkg -c dist/deb/count-files_1.0_all.deb
-[2026-12-04T06:24:43.258Z] drwxr-xr-x root/root         0 2026-12-04 05:00 ./
-[2026-12-04T06:24:43.259Z] drwxr-xr-x root/root         0 2026-12-04 05:00 ./usr/
-[2026-12-04T06:24:43.259Z] drwxr-xr-x root/root         0 2026-12-04 05:00 ./usr/bin/
-[2026-12-04T06:24:43.259Z] -rwxr-xr-x root/root      1483 2026-12-04 05:00 ./usr/bin/count_files
-[2026-12-04T06:24:43.259Z] drwxr-xr-x root/root         0 2026-12-04 05:00 ./usr/share/
-[2026-12-04T06:24:43.259Z] drwxr-xr-x root/root         0 2026-12-04 05:00 ./usr/share/doc/
-[2026-12-04T06:24:43.259Z] drwxr-xr-x root/root         0 2026-12-04 05:00 ./usr/share/doc/count-files/
-[2026-12-04T06:24:43.259Z] -rw-r--r-- root/root       256 2026-12-04 05:00 ./usr/share/doc/count-files/changelog.gz
-[2026-12-04T06:24:43.259Z] -rw-r--r-- root/root      1280 2026-12-04 05:00 ./usr/share/doc/count-files/copyright
-[2026-12-04T06:24:43.259Z] drwxr-xr-x root/root         0 2026-12-04 05:00 ./usr/share/man/
-[2026-12-04T06:24:43.259Z] drwxr-xr-x root/root         0 2026-12-04 05:00 ./usr/share/man/man1/
-[2026-12-04T06:24:43.259Z] -rw-r--r-- root/root       556 2026-12-04 05:00 ./usr/share/man/man1/count_files.1.gz
+[2026-12-04T06:29:02.704Z] + ls -lh dist/rpm dist/deb
+[2026-12-04T06:29:02.704Z] dist/deb:
+[2026-12-04T06:29:02.704Z] total 4.0K
+[2026-12-04T06:29:02.704Z] -rw-r--r-- 1 jenkins jenkins 3.4K Dec  4 06:29 count-files_1.0_all.deb
+[2026-12-04T06:29:02.704Z] 
+[2026-12-04T06:29:02.704Z] dist/rpm:
+[2026-12-04T06:29:02.704Z] total 12K
+[2026-12-04T06:29:02.704Z] -rw-r--r-- 1 jenkins jenkins 8.2K Dec  4 06:29 count-files-1.0-1.noarch.rpm
+[2026-12-04T06:29:02.704Z] + rpm -qlp dist/rpm/count-files-1.0-1.noarch.rpm
+[2026-12-04T06:29:02.704Z] error: Unable to open sqlite database /var/lib/rpm/rpmdb.sqlite: unable to open database file
+[2026-12-04T06:29:02.704Z] error: cannot open Packages index using sqlite - Operation not permitted (1)
+[2026-12-04T06:29:02.704Z] error: cannot open Packages database in /var/lib/rpm
+[2026-12-04T06:29:02.704Z] /usr/bin/count_files
+[2026-12-04T06:29:02.704Z] /usr/share/man/man1/count_files.1.gz
+[2026-12-04T06:29:02.704Z] + dpkg -c dist/deb/count-files_1.0_all.deb
+[2026-12-04T06:29:02.704Z] drwxr-xr-x root/root         0 2026-12-04 05:00 ./
+[2026-12-04T06:29:02.704Z] drwxr-xr-x root/root         0 2026-12-04 05:00 ./usr/
+[2026-12-04T06:29:02.704Z] drwxr-xr-x root/root         0 2026-12-04 05:00 ./usr/bin/
+[2026-12-04T06:29:02.704Z] -rwxr-xr-x root/root      1483 2026-12-04 05:00 ./usr/bin/count_files
+[2026-12-04T06:29:02.704Z] drwxr-xr-x root/root         0 2026-12-04 05:00 ./usr/share/
+[2026-12-04T06:29:02.704Z] drwxr-xr-x root/root         0 2026-12-04 05:00 ./usr/share/doc/
+[2026-12-04T06:29:02.704Z] drwxr-xr-x root/root         0 2026-12-04 05:00 ./usr/share/doc/count-files/
+[2026-12-04T06:29:02.704Z] -rw-r--r-- root/root       256 2026-12-04 05:00 ./usr/share/doc/count-files/changelog.gz
+[2026-12-04T06:29:02.704Z] -rw-r--r-- root/root      1280 2026-12-04 05:00 ./usr/share/doc/count-files/copyright
+[2026-12-04T06:29:02.704Z] drwxr-xr-x root/root         0 2026-12-04 05:00 ./usr/share/man/
+[2026-12-04T06:29:02.704Z] drwxr-xr-x root/root         0 2026-12-04 05:00 ./usr/share/man/man1/
+[2026-12-04T06:29:02.704Z] -rw-r--r-- root/root       556 2026-12-04 05:00 ./usr/share/man/man1/count_files.1.gz
 [Pipeline] }
 [Pipeline] // stage
 [Pipeline] stage
@@ -312,16 +312,16 @@ Commit message: "fix(jenkins): архівувати артефакти до clea
 [Pipeline] script
 [Pipeline] {
 [Pipeline] archiveArtifacts
-[2026-12-04T06:24:43.403Z] Archiving artifacts
-[2026-12-04T06:24:43.517Z] Recording fingerprints
+[2026-12-04T06:29:02.838Z] Archiving artifacts
+[2026-12-04T06:29:02.854Z] Recording fingerprints
 [Pipeline] cleanWs
-[2026-12-04T06:24:43.558Z] [WS-CLEANUP] Deleting project workspace...
-[2026-12-04T06:24:43.558Z] [WS-CLEANUP] Deferred wipeout is used...
-[2026-12-04T06:24:43.568Z] [WS-CLEANUP] done
+[2026-12-04T06:29:02.882Z] [WS-CLEANUP] Deleting project workspace...
+[2026-12-04T06:29:02.882Z] [WS-CLEANUP] Deferred wipeout is used...
+[2026-12-04T06:29:02.891Z] [WS-CLEANUP] done
 [Pipeline] }
 [Pipeline] // script
 [Pipeline] echo
-[2026-12-04T06:24:43.613Z] Збірка завершена успішно
+[2026-12-04T06:29:02.931Z] Збірка завершена успішно
 [Pipeline] }
 [Pipeline] // stage
 [Pipeline] }
