@@ -114,7 +114,12 @@ pipeline {
             echo 'Збірка завершилась помилкою'
         }
         always {
-            cleanWs()
+            script {
+                // cleanWs потребує виділеного вузла: якщо агент не запускався — пропускаємо
+                if (env.WORKSPACE) {
+                    cleanWs()
+                }
+            }
         }
     }
 }
