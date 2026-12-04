@@ -86,7 +86,7 @@ native-пакета неприпустимий — `dpkg-buildpackage` заве�
 ```
 dpkg-deb: building package 'count-files' in '../count-files_1.0_all.deb'.
 ==> Готово:
--rw-r--r-- 1 root oleksii 3.4K Dec  4 05:33 dist/deb/count-files_1.0_all.deb
+-rw-r--r-- 1 root oleksii 3.2K Dec  4 06:49 dist/deb/count-files_1.0_all.deb
 ```
 
 ## 6. Перевірка пакета
@@ -95,12 +95,12 @@ dpkg-deb: building package 'count-files' in '../count-files_1.0_all.deb'.
 
 ```
  new Debian package, version 2.0.
- size 3424 bytes: control archive=596 bytes.
+ size 3178 bytes: control archive=590 bytes.
  Package: count-files
  Version: 1.0
  Architecture: all
  Maintainer: Serhiienko Oleksii <milow25022006@gmail.com>
- Installed-Size: 15
+ Installed-Size: 14
  Depends: bash, coreutils, findutils
  Section: utils
  Priority: optional
@@ -113,7 +113,7 @@ dpkg-deb: building package 'count-files' in '../count-files_1.0_all.deb'.
 ```
 -rwxr-xr-x root/root  1483 ./usr/bin/count_files
 -rw-r--r-- root/root   256 ./usr/share/doc/count-files/changelog.gz
--rw-r--r-- root/root  1280 ./usr/share/doc/count-files/copyright
+-rw-r--r-- root/root  1017 ./usr/share/doc/count-files/copyright
 -rw-r--r-- root/root   556 ./usr/share/man/man1/count_files.1.gz
 ```
 

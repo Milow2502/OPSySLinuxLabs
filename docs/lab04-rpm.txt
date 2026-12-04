@@ -1,58 +1,58 @@
 === Лабораторна робота №4 — збірка та перевірка RPM ===
-Host: milow-server | Linux 7.0.0-43-generic
-Date: 2026-12-04 05:29:26 UTC
+Host: milow-server | Linux 7.0.0-43-generic x86_64
+Date: 2026-12-04 06:47:26 UTC
 
 --- ./packaging/rpm/build-rpm.sh (контейнер fedora:latest) ---
 ==> Образ: fedora:latest
 ==> Джерела: /home/oleksii/labs/OPSySLinuxLabs
 ==> Результат: /home/oleksii/labs/OPSySLinuxLabs/dist/rpm
-[ 1/95] Verify package files            100% | 254.0   B/s |  91.0   B |  00m00s
-[ 2/95] Prepare transaction             100% | 885.0   B/s |  93.0   B |  00m00s
+[ 1/95] Verify package files            100% | 266.0   B/s |  91.0   B |  00m00s
+[ 2/95] Prepare transaction             100% |   1.2 KiB/s |  93.0   B |  00m00s
 [ 3/95] Upgrading elfutils-libelf-0:0.1 100% | 204.5 MiB/s |   1.6 MiB |  00m00s
-[ 4/95] Upgrading elfutils-libs-0:0.197 100% | 100.6 MiB/s | 721.4 KiB |  00m00s
-[ 5/95] Installing elfutils-debuginfod- 100% |   3.0 MiB/s |  82.2 KiB |  00m00s
-[ 6/95] Installing file-0:5.48-3.fc45.x 100% |   4.2 MiB/s | 103.4 KiB |  00m00s
-[ 7/95] Installing diffutils-0:3.12-6.f 100% |  58.0 MiB/s |   1.6 MiB |  00m00s
-[ 8/95] Installing dwz-0:0.17-3.fc45.x8 100% |  10.2 MiB/s | 292.5 KiB |  00m00s
-[ 9/95] Installing unzip-0:6.0-71.fc45. 100% |  12.1 MiB/s | 445.3 KiB |  00m00s
-[10/95] Installing zip-0:3.0-46.fc45.x8 100% |  18.9 MiB/s | 698.0 KiB |  00m00s
+[ 4/95] Upgrading elfutils-libs-0:0.197 100% |  88.1 MiB/s | 721.4 KiB |  00m00s
+[ 5/95] Installing elfutils-debuginfod- 100% |   2.6 MiB/s |  82.2 KiB |  00m00s
+[ 6/95] Installing file-0:5.48-3.fc45.x 100% |   3.6 MiB/s | 103.4 KiB |  00m00s
+[ 7/95] Installing diffutils-0:3.12-6.f 100% |  55.9 MiB/s |   1.6 MiB |  00m00s
+[ 8/95] Installing dwz-0:0.17-3.fc45.x8 100% |  11.4 MiB/s | 292.5 KiB |  00m00s
+[ 9/95] Installing unzip-0:6.0-71.fc45. 100% |  16.1 MiB/s | 445.3 KiB |  00m00s
+[10/95] Installing zip-0:3.0-46.fc45.x8 100% |  25.2 MiB/s | 698.0 KiB |  00m00s
 [11/95] Installing gpgverify-0:2.2-5.fc 100% |   4.6 MiB/s |   9.4 KiB |  00m00s
 [12/95] Installing xxhash-libs-0:0.8.4- 100% |  31.0 MiB/s |  95.4 KiB |  00m00s
 [13/95] Installing gdb-minimal-0:18.1-1 100% | 148.8 MiB/s |  14.4 MiB |  00m00s
 [14/95] Installing libselinux-utils-0:3 100% |  10.4 MiB/s | 320.3 KiB |  00m00s
-[15/95] Installing libpfm-0:4.14.1-2.fc 100% | 215.7 MiB/s |   2.4 MiB |  00m00s
-[16/95] Installing elfutils-0:0.197-1.f 100% |  73.1 MiB/s |   3.1 MiB |  00m00s
-[17/95] Installing expat-0:2.9.0-1.fc45 100% |  13.7 MiB/s | 351.7 KiB |  00m00s
+[15/95] Installing libpfm-0:4.14.1-2.fc 100% | 197.7 MiB/s |   2.4 MiB |  00m00s
+[16/95] Installing elfutils-0:0.197-1.f 100% |  74.9 MiB/s |   3.1 MiB |  00m00s
+[17/95] Installing expat-0:2.9.0-1.fc45 100% |  12.7 MiB/s | 351.7 KiB |  00m00s
 [18/95] Installing meson-srpm-macros-0: 100% | 959.0 KiB/s |   1.9 KiB |  00m00s
 [19/95] Installing cmake-srpm-macros-0: 100% | 392.6 KiB/s | 804.0   B |  00m00s
-[20/95] Installing liblastlog2-0:2.42.4 100% |   2.8 MiB/s |  39.7 KiB |  00m00s
+[20/95] Installing liblastlog2-0:2.42.4 100% |   3.0 MiB/s |  39.7 KiB |  00m00s
 [21/95] Installing libfdisk-0:2.42.4-1. 100% |  54.9 MiB/s | 393.2 KiB |  00m00s
-[22/95] Installing util-linux-0:2.42.4- 100% |  45.3 MiB/s |   3.8 MiB |  00m00s
-[23/95] Installing policycoreutils-0:3. 100% |  20.9 MiB/s | 921.4 KiB |  00m00s
-[24/95] Installing selinux-policy-0:45. 100% | 908.8 KiB/s |  34.5 KiB |  00m00s
-[25/95] Installing selinux-policy-targe 100% |  63.2 MiB/s |  15.1 MiB |  00m00s
-[26/95] Installing fakeroot-libs-0:1.37 100% |  30.7 MiB/s | 125.8 KiB |  00m00s
-[27/95] Installing fakeroot-0:1.37.1-5. 100% |   3.7 MiB/s | 155.1 KiB |  00m00s
+[22/95] Installing util-linux-0:2.42.4- 100% |  44.7 MiB/s |   3.8 MiB |  00m00s
+[23/95] Installing policycoreutils-0:3. 100% |  21.4 MiB/s | 921.4 KiB |  00m00s
+[24/95] Installing selinux-policy-0:45. 100% | 933.4 KiB/s |  34.5 KiB |  00m00s
+[25/95] Installing selinux-policy-targe 100% |  64.8 MiB/s |  15.1 MiB |  00m00s
+[26/95] Installing fakeroot-libs-0:1.37 100% |  40.9 MiB/s | 125.8 KiB |  00m00s
+[27/95] Installing fakeroot-0:1.37.1-5. 100% |   3.8 MiB/s | 155.1 KiB |  00m00s
 [28/95] Installing libpkgconf-0:2.5.1-2 100% |  29.7 MiB/s |  91.3 KiB |  00m00s
 [29/95] Installing pkgconf-0:2.5.1-2.fc 100% |   3.7 MiB/s |  95.2 KiB |  00m00s
 [30/95] Installing pkgconf-m4-0:2.5.1-2 100% |   7.2 MiB/s |  14.7 KiB |  00m00s
 [31/95] Installing pkgconf-pkg-config-0 100% |  77.1 KiB/s |   1.8 KiB |  00m00s
 [32/95] Installing jansson-0:2.14-5.fc4 100% |  22.1 MiB/s |  90.3 KiB |  00m00s
-[33/95] Installing binutils-0:2.47-1.fc 100% | 238.6 MiB/s |  28.4 MiB |  00m00s
-[34/95] Installing debugedit-0:5.4-1.fc 100% |   8.4 MiB/s | 232.1 KiB |  00m00s
+[33/95] Installing binutils-0:2.47-1.fc 100% | 229.0 MiB/s |  28.4 MiB |  00m00s
+[34/95] Installing debugedit-0:5.4-1.fc 100% |   7.8 MiB/s | 232.1 KiB |  00m00s
 [35/95] Installing linkdupes-0:0.7.3-3. 100% |  27.3 MiB/s | 783.5 KiB |  00m00s
-[36/95] Installing add-determinism-0:0. 100% |  60.0 MiB/s |   2.2 MiB |  00m00s
+[36/95] Installing add-determinism-0:0. 100% |  61.7 MiB/s |   2.2 MiB |  00m00s
 [37/95] Installing build-reproducibilit 100% | 757.8 KiB/s |   1.5 KiB |  00m00s
 [38/95] Installing zig-srpm-macros-0:1- 100% | 931.6 KiB/s |   1.9 KiB |  00m00s
 [39/95] Installing tree-sitter-srpm-mac 100% |   3.1 MiB/s |   9.6 KiB |  00m00s
 [40/95] Installing rust-srpm-macros-0:2 100% |   3.1 MiB/s |   6.4 KiB |  00m00s
 [41/95] Installing qt6-srpm-macros-0:6. 100% | 365.2 KiB/s | 748.0   B |  00m00s
 [42/95] Installing qt5-srpm-macros-0:5. 100% | 378.9 KiB/s | 776.0   B |  00m00s
-[43/95] Installing perl-srpm-macros-0:1 100% | 556.6 KiB/s |   1.1 KiB |  00m00s
+[43/95] Installing perl-srpm-macros-0:1 100% | 185.5 KiB/s |   1.1 KiB |  00m00s
 [44/95] Installing package-notes-srpm-m 100% |   1.0 MiB/s |   2.1 KiB |  00m00s
 [45/95] Installing openblas-srpm-macros 100% | 191.4 KiB/s | 392.0   B |  00m00s
 [46/95] Installing ocaml-srpm-macros-0: 100% |   1.0 MiB/s |   2.1 KiB |  00m00s
-[47/95] Installing lua-srpm-macros-0:1- 100% | 271.8 KiB/s |   1.9 KiB |  00m00s
+[47/95] Installing lua-srpm-macros-0:1- 100% | 951.2 KiB/s |   1.9 KiB |  00m00s
 [48/95] Installing kernel-srpm-macros-0 100% |   1.1 MiB/s |   2.3 KiB |  00m00s
 [49/95] Installing java-srpm-macros-0:1 100% | 560.5 KiB/s |   1.1 KiB |  00m00s
 [50/95] Installing gnome-srpm-macros-0: 100% |   2.0 MiB/s |   4.1 KiB |  00m00s
@@ -62,27 +62,27 @@ Date: 2026-12-04 05:29:26 UTC
 [54/95] Installing fpc-srpm-macros-0:1. 100% | 205.1 KiB/s | 420.0   B |  00m00s
 [55/95] Installing filesystem-srpm-macr 100% |  12.7 MiB/s |  38.9 KiB |  00m00s
 [56/95] Installing efi-srpm-macros-0:6- 100% |  13.4 MiB/s |  41.3 KiB |  00m00s
-[57/95] Installing ansible-srpm-macros- 100% |  17.7 MiB/s |  36.2 KiB |  00m00s
+[57/95] Installing ansible-srpm-macros- 100% |  11.8 MiB/s |  36.2 KiB |  00m00s
 [58/95] Installing python-pip-wheel-0:2 100% | 178.1 MiB/s |   1.2 MiB |  00m00s
 [59/95] Installing mpdecimal-0:4.0.1-4. 100% |  19.8 MiB/s | 222.7 KiB |  00m00s
-[60/95] Installing python3-libs-0:3.15. 100% | 123.6 MiB/s |  48.7 MiB |  00m00s
+[60/95] Installing python3-libs-0:3.15. 100% | 120.8 MiB/s |  48.7 MiB |  00m00s
 [61/95] Installing python3-0:3.15.2-1.f 100% |   1.2 MiB/s |  30.4 KiB |  00m00s
-[62/95] Installing python3-idna-0:3.18- 100% |  15.3 MiB/s | 531.6 KiB |  00m00s
-[63/95] Installing python3-urllib3-0:2. 100% |  60.1 MiB/s |   1.2 MiB |  00m00s
-[64/95] Installing python3-argcomplete- 100% |  11.1 MiB/s | 340.5 KiB |  00m00s
+[62/95] Installing python3-idna-0:3.18- 100% |  17.9 MiB/s | 531.6 KiB |  00m00s
+[63/95] Installing python3-urllib3-0:2. 100% |  80.1 MiB/s |   1.2 MiB |  00m00s
+[64/95] Installing python3-argcomplete- 100% |  10.7 MiB/s | 340.5 KiB |  00m00s
 [65/95] Installing python3-rpm-0:6.1.0- 100% |  44.7 MiB/s | 182.9 KiB |  00m00s
-[66/95] Installing python3-six-0:1.17.0 100% |  39.2 MiB/s | 120.5 KiB |  00m00s
-[67/95] Installing python3-charset-norm 100% |  13.6 MiB/s | 431.2 KiB |  00m00s
-[68/95] Installing python3-requests-0:2 100% |  52.0 MiB/s | 692.0 KiB |  00m00s
-[69/95] Installing python3-typing-exten 100% |  90.6 MiB/s | 557.0 KiB |  00m00s
-[70/95] Installing python3-utils-0:3.9. 100% |  27.8 MiB/s | 256.4 KiB |  00m00s
+[66/95] Installing python3-six-0:1.17.0 100% |  29.4 MiB/s | 120.5 KiB |  00m00s
+[67/95] Installing python3-charset-norm 100% |  14.5 MiB/s | 431.2 KiB |  00m00s
+[68/95] Installing python3-requests-0:2 100% |  67.6 MiB/s | 692.0 KiB |  00m00s
+[69/95] Installing python3-typing-exten 100% | 108.8 MiB/s | 557.0 KiB |  00m00s
+[70/95] Installing python3-utils-0:3.9. 100% |  35.8 MiB/s | 256.4 KiB |  00m00s
 [71/95] Installing python3-progressbar2 100% |  19.3 MiB/s | 632.4 KiB |  00m00s
 [72/95] Installing python3-rpmautospec- 100% |   4.7 MiB/s |  14.5 KiB |  00m00s
 [73/95] Installing python3-pysocks-0:1. 100% |  34.2 MiB/s | 105.1 KiB |  00m00s
 [74/95] Installing ed-0:1.22.6-1.fc45.x 100% |   6.0 MiB/s | 153.2 KiB |  00m00s
-[75/95] Installing patch-0:2.8-6.fc45.x 100% |   8.9 MiB/s | 228.1 KiB |  00m00s
+[75/95] Installing patch-0:2.8-6.fc45.x 100% |   9.3 MiB/s | 228.1 KiB |  00m00s
 [76/95] Installing emacs-filesystem-1:3 100% | 396.5 KiB/s | 812.0   B |  00m00s
-[77/95] Installing cpio-0:2.15-10.fc45. 100% |  40.9 MiB/s |   1.1 MiB |  00m00s
+[77/95] Installing cpio-0:2.15-10.fc45. 100% |  42.4 MiB/s |   1.1 MiB |  00m00s
 [78/95] Installing rpm-build-0:6.1.0-1. 100% |  10.8 MiB/s | 322.1 KiB |  00m00s
 [79/95] Installing erlang-srpm-macros-0 100% |   1.3 MiB/s |   2.6 KiB |  00m00s
 [80/95] Installing pyproject-srpm-macro 100% |   2.3 MiB/s |   4.6 KiB |  00m00s
@@ -95,16 +95,16 @@ Date: 2026-12-04 05:29:26 UTC
 [87/95] Installing rpmdevtools-0:9.6-15 100% |   7.2 MiB/s | 213.3 KiB |  00m00s
 [88/95] Installing python3-urllib3+sock 100% |  60.5 KiB/s | 124.0   B |  00m00s
 [89/95] Installing python3-rpmautospec- 100% |  33.0 MiB/s | 507.2 KiB |  00m00s
-[90/95] Installing python-unversioned-c 100% |  17.3 KiB/s | 424.0   B |  00m00s
+[90/95] Installing python-unversioned-c 100% |  13.8 KiB/s | 424.0   B |  00m00s
 [91/95] Installing yama-ptrace-enable-0 100% | 204.3 KiB/s |   2.0 KiB |  00m00s
 [92/95] Installing rpm-plugin-selinux-0 100% |   2.1 MiB/s |  12.9 KiB |  00m00s
-[93/95] Installing glibc-gconv-extra-0: 100% |  96.1 MiB/s |   7.8 MiB |  00m00s
+[93/95] Installing glibc-gconv-extra-0: 100% |  83.7 MiB/s |   7.8 MiB |  00m00s
 [94/95] Removing elfutils-libs-0:0.196- 100% |   3.9 KiB/s |  12.0   B |  00m00s
 [95/95] Removing elfutils-libelf-0:0.19 100% |   2.0   B/s |  16.0   B |  00m07s
 Building target platforms: noarch
 Building for target noarch
 setting SOURCE_DATE_EPOCH=1796342400
-Executing(mkbuilddir): /bin/sh -e /var/tmp/rpm-tmp.ZvOe6L
+Executing(mkbuilddir): /bin/sh -e /var/tmp/rpm-tmp.nj1UtL
 Creating(rpmbuild.env): /root/rpmbuild/BUILD/count-files-1.0-build/rpmbuild.env
   RPM_SOURCE_DIR="/root/rpmbuild/SOURCES"
   RPM_BUILD_DIR="/root/rpmbuild/BUILD/count-files-1.0-build"
@@ -133,7 +133,7 @@ Creating(rpmbuild.env): /root/rpmbuild/BUILD/count-files-1.0-build/rpmbuild.env
   export PKG_CONFIG_PATH
   CONFIG_SITE=${CONFIG_SITE:-NONE}
   export CONFIG_SITE
-Executing(%prep): /bin/sh -e /var/tmp/rpm-tmp.opGLYE
+Executing(%prep): /bin/sh -e /var/tmp/rpm-tmp.8jIm6R
 + umask 022
 + cd /root/rpmbuild/BUILD/count-files-1.0-build
 + cd /root/rpmbuild/BUILD/count-files-1.0-build
@@ -146,7 +146,7 @@ Executing(%prep): /bin/sh -e /var/tmp/rpm-tmp.opGLYE
 + RPM_EC=0
 ++ jobs -p
 + exit 0
-Executing(%install): /bin/sh -e /var/tmp/rpm-tmp.ycaeif
+Executing(%install): /bin/sh -e /var/tmp/rpm-tmp.3gXqsP
 + umask 022
 + cd /root/rpmbuild/BUILD/count-files-1.0-build
 + '[' /root/rpmbuild/BUILD/count-files-1.0-build/BUILDROOT '!=' / ']'
@@ -216,19 +216,19 @@ Requires: /usr/bin/bash
 Checking for unpackaged file(s): /usr/lib/rpm/check-files /root/rpmbuild/BUILD/count-files-1.0-build/BUILDROOT
 Wrote: /root/rpmbuild/SRPMS/count-files-1.0-1.fc45.src.rpm
 Wrote: /root/rpmbuild/RPMS/noarch/count-files-1.0-1.fc45.noarch.rpm
+Executing(rmbuild): /bin/sh -e /var/tmp/rpm-tmp.IWJVbq
 + umask 022
 + cd /root/rpmbuild/BUILD/count-files-1.0-build
 + test -d /root/rpmbuild/BUILD/count-files-1.0-build
 + /usr/bin/chmod -Rf a+rX,u+w,g-w,o-w /root/rpmbuild/BUILD/count-files-1.0-build
-Executing(rmbuild): /bin/sh -e /var/tmp/rpm-tmp.DuSpFQ
 + rm -rf /root/rpmbuild/BUILD/count-files-1.0-build
 + RPM_EC=0
 ++ jobs -p
 + exit 0
 --- артефакти ---
--rw-r--r-- 1 root root 8.7K Dec  4 05:30 /root/rpmbuild/RPMS/noarch/count-files-1.0-1.fc45.noarch.rpm
+-rw-r--r-- 1 root root 8.8K Dec  4 06:47 /root/rpmbuild/RPMS/noarch/count-files-1.0-1.fc45.noarch.rpm
 ==> Готово:
--rw-r--r-- 1 root oleksii 8.7K Dec  4 05:30 /home/oleksii/labs/OPSySLinuxLabs/dist/rpm/count-files-1.0-1.fc45.noarch.rpm
+-rw-r--r-- 1 root oleksii 8.8K Dec  4 06:47 /home/oleksii/labs/OPSySLinuxLabs/dist/rpm/count-files-1.0-1.fc45.noarch.rpm
 
 --- rpm -qip ---
 Name         : count-files
@@ -238,11 +238,11 @@ Architecture : noarch
 Install Date : (not installed)
 Group        : Unspecified
 Size         : 2043
-License      : MIT
+License      : GPL-3.0-or-later
 Signature    : (none)
 Source RPM   : count-files-1.0-1.fc45.src.rpm
-Build Date   : Fri Dec  4 05:30:27 2026
-Build Host   : 5836539b733b
+Build Date   : Fri Dec  4 06:47:55 2026
+Build Host   : 81f3715ea5c0
 URL          : https://github.com/Milow2502/OPSySLinuxLabs
 Summary      : Script to count regular files in /etc
 Description  :

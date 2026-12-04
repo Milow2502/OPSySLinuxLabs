@@ -34,7 +34,7 @@ Name:           count-files
 Version:        1.0
 Release:        1%{?dist}
 Summary:        Script to count regular files in /etc
-License:        MIT
+License:        GPL-3.0-or-later
 URL:            https://github.com/Milow2502/OPSySLinuxLabs
 Source0:        %{name}-%{version}.tar.gz
 BuildArch:      noarch
@@ -92,7 +92,7 @@ echo "usage: count_files   (manual: man count_files)"
 Wrote: /root/rpmbuild/SRPMS/count-files-1.0-1.fc45.src.rpm
 Wrote: /root/rpmbuild/RPMS/noarch/count-files-1.0-1.fc45.noarch.rpm
 ==> Готово:
--rw-r--r-- 1 root oleksii 8.7K Dec  4 05:30 dist/rpm/count-files-1.0-1.fc45.noarch.rpm
+-rw-r--r-- 1 root oleksii 8.8K Dec  4 06:47 dist/rpm/count-files-1.0-1.fc45.noarch.rpm
 ```
 
 ## 5. Перевірка пакета
@@ -106,10 +106,10 @@ Release      : 1.fc45
 Architecture : noarch
 Group        : Unspecified
 Size         : 2043
-License      : MIT
+License      : GPL-3.0-or-later
 Signature    : (none)
 Source RPM   : count-files-1.0-1.fc45.src.rpm
-Build Date   : Fri Dec  4 05:30:27 2026
+Build Date   : Fri Dec  4 06:47:55 2026
 URL          : https://github.com/Milow2502/OPSySLinuxLabs
 Summary      : Script to count regular files in /etc
 Description  :

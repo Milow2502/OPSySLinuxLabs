@@ -98,4 +98,4 @@ chmod +x count_files.sh
 
 ## Ліцензія
 
-MIT — див. [LICENSE](LICENSE).
+GPL-3.0-or-later — див. [LICENSE](LICENSE).

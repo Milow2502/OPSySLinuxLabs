@@ -2,7 +2,7 @@ Name:           count-files
 Version:        1.0
 Release:        1%{?dist}
 Summary:        Script to count regular files in /etc
-License:        MIT
+License:        GPL-3.0-or-later
 URL:            https://github.com/Milow2502/OPSySLinuxLabs
 Source0:        %{name}-%{version}.tar.gz
 BuildArch:      noarch
