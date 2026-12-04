@@ -15,11 +15,11 @@
 | 1 | Реєстрація облікового запису на GitHub | `docs/lab01-github.md` | ✅ |
 | 2 | Створення Bash-скрипта для підрахунку файлів | `count_files.sh`, `count_files_ext.sh` | ✅ |
 | 3 | Завантаження проєкту на GitHub | `README.md`, `.gitignore`, `docs/lab03-git.md` | ✅ |
-| 4 | Створення RPM-пакета | `packaging/rpm/`, `docs/lab04-rpm.md` | ⏳ |
-| 5 | Створення DEB-пакета | `packaging/deb/`, `docs/lab05-deb.md` | ⏳ |
-| 6 | GitHub Actions для збірки пакетів | `.github/workflows/` | ⏳ |
-| 7 | Docker-середовище для Jenkins | `jenkins/`, `docker-compose.yml` | ⏳ |
-| 8 | Jenkins Pipeline | `Jenkinsfile` | ⏳ |
+| 4 | Створення RPM-пакета | `packaging/rpm/`, `docs/lab04-rpm.md` | ✅ |
+| 5 | Створення DEB-пакета | `packaging/deb/`, `docs/lab05-deb.md` | ✅ |
+| 6 | GitHub Actions для збірки пакетів | `.github/workflows/`, `docs/lab06-actions.md` | ✅ |
+| 7 | Docker-середовище для Jenkins | `jenkins/`, `docker-compose.yml`, `docs/lab07-jenkins.md` | ✅ |
+| 8 | Jenkins Pipeline | `Jenkinsfile`, `docs/lab08-pipeline.md` | ✅ |
 
 ---
 
@@ -70,6 +70,22 @@ chmod +x count_files.sh
 | 2. Директорія як параметр | опція `-d` |
 | 3. Рекурсивний підрахунок | опція `-r` |
 | 4. Загальний розмір файлів | рядок `Загальний розмір` |
+
+---
+
+## Пакети та CI/CD
+
+| Що | Як |
+|----|----|
+| Зібрати RPM | `./packaging/rpm/build-rpm.sh` → `dist/rpm/` |
+| Зібрати DEB | `./packaging/deb/build-deb.sh` → `dist/deb/` |
+| GitHub Actions | `.github/workflows/build-packages.yml` (lint + RPM + DEB, реліз на тег `v*`) |
+| Jenkins | `./jenkins/bootstrap.sh` → `http://127.0.0.1:18080/` |
+| Pipeline job | `./jenkins/create-job.sh --build` |
+
+Детальні звіти: [RPM](docs/lab04-rpm.md), [DEB](docs/lab05-deb.md),
+[GitHub Actions](docs/lab06-actions.md), [Jenkins](docs/lab07-jenkins.md),
+[Pipeline](docs/lab08-pipeline.md).
 
 ---
 

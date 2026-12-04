@@ -1,0 +1,41 @@
+Лабораторна робота №7 — перевірка середовища Jenkins
+Дата: 2026-12-04T06:27:41+00:00
+Хост: milow-server (192.168.0.148)
+
+== docker compose ps ==
+NAME                    IMAGE                         COMMAND                  SERVICE          CREATED         STATUS         PORTS
+spaios-jenkins-agent    spaios/jenkins-agent:latest   "/usr/local/bin/jenk…"   jenkins-agent    5 minutes ago   Up 5 minutes   
+spaios-jenkins-master   spaios/jenkins-master:lts     "/usr/bin/tini -- /u…"   jenkins-master   7 minutes ago   Up 7 minutes   50000/tcp, 127.0.0.1:18080->8080/tcp
+
+== ліміти пам'яті ==
+/spaios-jenkins-master: 1610612736 байт
+/spaios-jenkins-agent: 1073741824 байт
+
+== версія Jenkins ==
+X-Jenkins: 2.580.3
+
+== вузли ==
+"displayName":"Built-In Node"
+"numExecutors":0
+"offline":false
+"displayName":"agent-1"
+"numExecutors":2
+"offline":false
+"displayName":"Nodes"
+
+== кількість плагінів ==
+77
+
+== job ==
+"name":"OPSySLinuxLabs"
+"color":"blue"
+
+== остання успішна збірка ==
+"duration":10657
+"number":6
+"result":"SUCCESS"
+"previousBuild":{"number":5
+
+== артефакти (файли в архіві) ==
+/var/jenkins_home/jobs/OPSySLinuxLabs/builds/6/archive/dist/deb/count-files_1.0_all.deb (3468 байт)
+/var/jenkins_home/jobs/OPSySLinuxLabs/builds/6/archive/dist/rpm/count-files-1.0-1.noarch.rpm (8390 байт)
