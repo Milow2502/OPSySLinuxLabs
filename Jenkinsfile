@@ -107,7 +107,6 @@ pipeline {
 
     post {
         success {
-            archiveArtifacts artifacts: 'dist/**/*.rpm, dist/**/*.deb', fingerprint: true
             echo 'Збірка завершена успішно'
         }
         failure {
@@ -117,6 +116,9 @@ pipeline {
             script {
                 // cleanWs потребує виділеного вузла: якщо агент не запускався — пропускаємо
                 if (env.WORKSPACE) {
+                    archiveArtifacts artifacts: 'dist/**/*.rpm, dist/**/*.deb',
+                                    fingerprint: true,
+                                    allowEmptyArchive: true
                     cleanWs()
                 }
             }
