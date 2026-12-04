@@ -1,0 +1,120 @@
+pipeline {
+    agent { label 'linux agent' }
+
+    options {
+        timestamps()
+        buildDiscarder(logRotator(numToKeepStr: '10'))
+        timeout(time: 20, unit: 'MINUTES')
+    }
+
+    environment {
+        PACKAGE_NAME    = 'count-files'
+        PACKAGE_VERSION = '1.0'
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+                sh 'ls -la'
+            }
+        }
+
+        stage('Lint') {
+            steps {
+                sh '''
+                    bash -n count_files.sh
+                    bash -n count_files_ext.sh
+                    bash -n packaging/rpm/build-rpm.sh
+                    bash -n packaging/deb/build-deb.sh
+                    shellcheck count_files.sh count_files_ext.sh \
+                               packaging/rpm/build-rpm.sh packaging/deb/build-deb.sh
+                '''
+            }
+        }
+
+        stage('Test Script') {
+            steps {
+                sh '''
+                    chmod +x count_files.sh count_files_ext.sh
+                    ./count_files.sh
+                    ./count_files_ext.sh
+                '''
+            }
+        }
+
+        stage('Build RPM') {
+            steps {
+                sh '''
+                    rm -rf "$HOME/rpmbuild"
+                    mkdir -p "$HOME/rpmbuild/BUILD" \
+                             "$HOME/rpmbuild/RPMS/noarch" \
+                             "$HOME/rpmbuild/SOURCES" \
+                             "$HOME/rpmbuild/SPECS" \
+                             "$HOME/rpmbuild/SRPMS"
+
+                    mkdir -p "$HOME/rpmbuild/SOURCES/${PACKAGE_NAME}-${PACKAGE_VERSION}"
+                    cp count_files.sh packaging/man/count_files.1 \
+                       "$HOME/rpmbuild/SOURCES/${PACKAGE_NAME}-${PACKAGE_VERSION}/"
+
+                    tar -C "$HOME/rpmbuild/SOURCES" -czf \
+                        "$HOME/rpmbuild/SOURCES/${PACKAGE_NAME}-${PACKAGE_VERSION}.tar.gz" \
+                        "${PACKAGE_NAME}-${PACKAGE_VERSION}"
+
+                    cp packaging/rpm/count-files.spec "$HOME/rpmbuild/SPECS/"
+                    rpmbuild -ba "$HOME/rpmbuild/SPECS/count-files.spec"
+
+                    mkdir -p dist/rpm
+                    cp "$HOME"/rpmbuild/RPMS/noarch/*.rpm dist/rpm/
+                    rpm -qip dist/rpm/*.rpm
+                '''
+            }
+        }
+
+        stage('Build DEB') {
+            steps {
+                sh '''
+                    rm -rf build
+                    mkdir -p "build/${PACKAGE_NAME}-${PACKAGE_VERSION}"
+                    cd "build/${PACKAGE_NAME}-${PACKAGE_VERSION}"
+
+                    cp ../../count_files.sh count_files
+                    mkdir -p packaging/man
+                    cp ../../packaging/man/count_files.1 packaging/man/
+                    cp -r ../../packaging/deb/debian debian
+                    chmod +x debian/rules
+
+                    dpkg-buildpackage -us -uc -b
+
+                    cd ../..
+                    mkdir -p dist/deb
+                    mv build/*.deb dist/deb/
+                    dpkg -I dist/deb/*.deb
+                '''
+            }
+        }
+
+        stage('Verify Packages') {
+            steps {
+                sh '''
+                    ls -lh dist/rpm dist/deb
+                    rpm -qlp dist/rpm/*.rpm
+                    dpkg -c dist/deb/*.deb
+                '''
+            }
+        }
+    }
+
+    post {
+        success {
+            archiveArtifacts artifacts: 'dist/**/*.rpm, dist/**/*.deb', fingerprint: true
+            echo 'Збірка завершена успішно'
+        }
+        failure {
+            echo 'Збірка завершилась помилкою'
+        }
+        always {
+            cleanWs()
+        }
+    }
+}

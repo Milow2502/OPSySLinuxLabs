@@ -1,22 +1,27 @@
-# Compiled files
+# Компіляція
 *.o
 *.exe
 
-# Temporary files
+# Тимчасові файли
 *.tmp
 *~
 
-# IDE files
+# IDE
 .idea/
 .vscode/
 
-# Build directories
+# Артефакти збірки
 build/
 dist/
 *.deb
 *.rpm
 *.tar.gz
+*.buildinfo
+*.changes
 
-# Lab artefacts
-labs-tmp/
+# Логи
 *.log
+
+# Jenkins: секрети та локальні дані
+jenkins/secrets/
+.env
