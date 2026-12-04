@@ -1,0 +1,22 @@
+# Compiled files
+*.o
+*.exe
+
+# Temporary files
+*.tmp
+*~
+
+# IDE files
+.idea/
+.vscode/
+
+# Build directories
+build/
+dist/
+*.deb
+*.rpm
+*.tar.gz
+
+# Lab artefacts
+labs-tmp/
+*.log
