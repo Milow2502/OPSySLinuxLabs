@@ -1,11 +1,11 @@
 Лабораторна робота №7 — перевірка середовища Jenkins
-Дата: 2026-12-04T06:30:30+00:00
+Дата: 2026-12-05T05:17:53+00:00
 Хост: milow-server (192.168.0.148)
 
 == docker compose ps ==
-NAME                    IMAGE                         COMMAND                  SERVICE          CREATED         STATUS         PORTS
-spaios-jenkins-agent    spaios/jenkins-agent:latest   "/usr/local/bin/jenk…"   jenkins-agent    8 minutes ago   Up 8 minutes   
-spaios-jenkins-master   spaios/jenkins-master:lts     "/usr/bin/tini -- /u…"   jenkins-master   9 minutes ago   Up 9 minutes   50000/tcp, 127.0.0.1:18080->8080/tcp
+NAME                    IMAGE                         COMMAND                  SERVICE          CREATED        STATUS        PORTS
+spaios-jenkins-agent    spaios/jenkins-agent:latest   "/usr/local/bin/jenk…"   jenkins-agent    23 hours ago   Up 23 hours   
+spaios-jenkins-master   spaios/jenkins-master:lts     "/usr/bin/tini -- /u…"   jenkins-master   23 hours ago   Up 23 hours   50000/tcp, 127.0.0.1:18080->8080/tcp
 
 == ліміти пам'яті ==
 /spaios-jenkins-master: 1610612736 байт
@@ -31,11 +31,11 @@ X-Jenkins: 2.580.3
 "color":"blue"
 
 == остання успішна збірка ==
-"duration":9954
-"number":7
+"duration":10981
+"number":8
 "result":"SUCCESS"
-"previousBuild":{"number":6
+"previousBuild":{"number":7
 
 == артефакти останньої успішної збірки ==
-/var/jenkins_home/jobs/OPSySLinuxLabs/builds/7/archive/dist/deb/count-files_1.0_all.deb (3468 байт)
-/var/jenkins_home/jobs/OPSySLinuxLabs/builds/7/archive/dist/rpm/count-files-1.0-1.noarch.rpm (8389 байт)
+/var/jenkins_home/jobs/OPSySLinuxLabs/builds/8/archive/dist/deb/count-files_1.0_all.deb (3288 байт)
+/var/jenkins_home/jobs/OPSySLinuxLabs/builds/8/archive/dist/rpm/count-files-1.0-1.noarch.rpm (8406 байт)
