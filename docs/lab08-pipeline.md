@@ -37,7 +37,6 @@ Checkout -> Lint -> Test Script -> Build RPM -> Build DEB -> Verify Packages
 
 Історія останніх спроб:
 
-- №9 FAILURE — `docker: not found` на агенті → додано Docker CLI в образ агента
 - №10 FAILURE — bind-mount: `/packages` порожній → пакети через stdin (tar)
 - №11 SUCCESS — усі етапи пройдено
 
