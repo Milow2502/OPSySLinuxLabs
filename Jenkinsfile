@@ -54,7 +54,8 @@ pipeline {
                              "$HOME/rpmbuild/SRPMS"
 
                     mkdir -p "$HOME/rpmbuild/SOURCES/${PACKAGE_NAME}-${PACKAGE_VERSION}"
-                    cp count_files.sh packaging/man/count_files.1 \
+                    cp count_files.sh packaging/count-files.conf \
+                       packaging/man/count_files.1 \
                        "$HOME/rpmbuild/SOURCES/${PACKAGE_NAME}-${PACKAGE_VERSION}/"
 
                     tar -C "$HOME/rpmbuild/SOURCES" -czf \
@@ -79,8 +80,9 @@ pipeline {
                     cd "build/${PACKAGE_NAME}-${PACKAGE_VERSION}"
 
                     cp ../../count_files.sh count_files
-                    mkdir -p packaging/man
+                    mkdir -p packaging/man packaging
                     cp ../../packaging/man/count_files.1 packaging/man/
+                    cp ../../packaging/count-files.conf packaging/
                     cp -r ../../packaging/deb/debian debian
                     chmod +x debian/rules
 
@@ -100,6 +102,44 @@ pipeline {
                     ls -lh dist/rpm dist/deb
                     rpm -qlp dist/rpm/*.rpm
                     dpkg -c dist/deb/*.deb
+                '''
+            }
+        }
+
+        stage('Test RPM Installation') {
+            steps {
+                sh '''
+                    docker run --rm \
+                        -v "$PWD/dist/rpm:/packages:ro" \
+                        fedora:latest \
+                        bash -euo pipefail -c '
+                            dnf install -y -q findutils
+                            rpm -ivh --nosignature /packages/*.rpm
+                            ls -l /usr/bin/count_files /etc/count-files.conf
+                            count_files
+                            rpm -e count-files
+                            echo "RPM install test OK"
+                        '
+                '''
+            }
+        }
+
+        stage('Test DEB Installation') {
+            steps {
+                sh '''
+                    docker run --rm \
+                        -v "$PWD/dist/deb:/packages:ro" \
+                        ubuntu:latest \
+                        bash -euo pipefail -c '
+                            export DEBIAN_FRONTEND=noninteractive
+                            apt-get update -qq
+                            apt-get install -y -qq findutils
+                            dpkg -i /packages/*.deb
+                            ls -l /usr/bin/count_files /etc/count-files.conf
+                            count_files
+                            dpkg -r count-files
+                            echo "DEB install test OK"
+                        '
                 '''
             }
         }

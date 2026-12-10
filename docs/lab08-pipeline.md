@@ -30,7 +30,15 @@ Checkout ──▶ Lint ──▶ Test Script ──▶ Build RPM ──▶ Buil
 | **Build RPM** | готує `rpmbuild`-дерево, збирає `count-files-1.0-1.noarch.rpm`, показує `rpm -qip` |
 | **Build DEB** | збирає `count-files_1.0_all.deb` через `dpkg-buildpackage`, показує `dpkg -I` |
 | **Verify Packages** | `ls`, `rpm -qlp`, `dpkg -c` — перевірка вмісту обох пакетів |
+| **Test RPM Installation** | у контейнері `fedora`: `rpm -ivh`, перевірка `/usr/bin/count_files` і `/etc/count-files.conf`, запуск `count_files`, видалення пакета |
+| **Test DEB Installation** | у контейнері `ubuntu`: `dpkg -i`, перевірка файлів, запуск `count_files`, видалення пакета |
 | **Post** | архівує `dist/**/*.rpm` і `dist/**/*.deb`, очищає workspace |
+
+Install-тести виконуються через `docker run` на агенті (сокет Docker
+монтується з хоста): кожен пакет ставиться у чистий контейнер свого
+дистрибутива, встановлений `count_files` запускається, після чого пакет
+видаляється. Так пайплайн доводить не лише збірку, а й працездатність
+готових пакетів.
 
 Пайплайн виконується на агенті `agent-1` (мітка `linux`), має таймаут
 20 хвилин, зберігає останні 10 збірок і друкує таймстемпи в лог.
@@ -73,7 +81,8 @@ stage('Build RPM') {
                      "$HOME/rpmbuild/SRPMS"
 
             mkdir -p "$HOME/rpmbuild/SOURCES/${PACKAGE_NAME}-${PACKAGE_VERSION}"
-            cp count_files.sh packaging/man/count_files.1 \
+            cp count_files.sh packaging/count-files.conf \
+               packaging/man/count_files.1 \
                "$HOME/rpmbuild/SOURCES/${PACKAGE_NAME}-${PACKAGE_VERSION}/"
 
             tar -C "$HOME/rpmbuild/SOURCES" -czf \
@@ -140,6 +149,14 @@ Job `OPSySLinuxLabs` створюється з `jenkins/job/config.xml`:
 
 ## 5. Результати виконання
 
+> **Оновлення 2026-12-10:** до пайплайна додано етапи
+> `Test RPM Installation` і `Test DEB Installation` (встановлення пакетів
+> у контейнери Fedora/Ubuntu та запуск встановленого `count_files` —
+> вручну ці команди перевірено, `Jenkinsfile` пройшов валідацію Jenkins).
+> Цифри нижче — збірка №8 від 04.12.2026 (без install-етапів); після
+> наступного запуску Pipeline з GitHub цей розділ і
+> `docs/logs/lab08-pipeline.txt` будуть оновлені новими результатами.
+
 | Показник | Значення |
 |----------|----------|
 | Build | **#8** |
@@ -189,7 +206,7 @@ Recording fingerprints
 Finished: SUCCESS
 ```
 
-Повний лог: [`lab08-pipeline.txt`](lab08-pipeline.txt).
+Повний лог: [`docs/logs/lab08-pipeline.txt`](logs/lab08-pipeline.txt).
 
 ---
 

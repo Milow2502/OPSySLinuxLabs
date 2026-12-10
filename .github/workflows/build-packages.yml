@@ -113,9 +113,10 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ github.ref_name }}
         run: |
-          find dist -type f -name "*.rpm" -o -type f -name "*.deb"
+          mapfile -t PACKAGES < <(find dist -type f \( -name "*.rpm" -o -name "*.deb" \) | sort)
+          printf '%s\n' "${PACKAGES[@]}"
           gh release create "$TAG" \
             --repo "$GITHUB_REPOSITORY" \
             --title "count-files $TAG" \
             --notes "Packages built from $GITHUB_SHA" \
-            $(find dist -type f \( -name "*.rpm" -o -name "*.deb" \))
+            "${PACKAGES[@]}"

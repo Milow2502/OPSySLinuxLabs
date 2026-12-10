@@ -1,0 +1,21 @@
+#!/bin/sh
+# postinst — виконується після встановлення пакета count-files
+set -e
+
+case "$1" in
+    configure)
+        echo "count-files installed to /usr/bin/count_files"
+        echo "config: /etc/count-files.conf"
+        echo "usage:  count_files   (manual: man count_files)"
+        ;;
+    abort-upgrade|abort-remove|abort-deconfigure)
+        ;;
+    *)
+        echo "postinst called with unknown argument '$1'" >&2
+        exit 1
+        ;;
+esac
+
+#DEBHELPER#
+
+exit 0

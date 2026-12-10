@@ -38,6 +38,8 @@ docker run --rm \
         cp /src/count_files.sh count-files-1.0/count_files
         mkdir -p count-files-1.0/packaging/man
         cp /src/packaging/man/count_files.1 count-files-1.0/packaging/man/
+        mkdir -p count-files-1.0/packaging
+        cp /src/packaging/count-files.conf count-files-1.0/packaging/
         cp -r /src/packaging/deb/debian count-files-1.0/debian
 
         cd count-files-1.0

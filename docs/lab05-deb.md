@@ -16,10 +16,16 @@ packaging/deb/
 └── debian/
     ├── control           # метадані та залежності
     ├── rules             # інструкції debhelper
-    ├── install           # що і куди встановлювати
+    ├── install           # що і куди встановлювати (включно з /etc/count-files.conf)
     ├── changelog         # історія змін
-    └── copyright         # ліцензія (DEP-5)
+    ├── copyright         # ліцензія (DEP-5)
+    ├── postinst          # повідомлення після встановлення
+    └── prerm             # повідомлення перед видаленням
 ```
+
+Конфігураційний файл спільний з RPM-пакетом — `packaging/count-files.conf`
+(`TARGET_DIR=/etc`); у DEB він потрапляє в `/etc/` і автоматично позначається
+як conffile, тому правки користувача зберігаються при оновленні пакета.
 
 `debian/compat` не створюється: рівень сумісності задано сучасною формою
 `Build-Depends: debhelper-compat (= 13)` — це рекомендований спосіб для
@@ -65,6 +71,7 @@ md5sums, контрольні скрипти) виконує `dh`. Заміст�
 ```
 count_files usr/bin/
 packaging/man/count_files.1 usr/share/man/man1/
+packaging/count-files.conf etc/
 ```
 
 ## 4. Версія пакета
@@ -86,7 +93,7 @@ native-пакета неприпустимий — `dpkg-buildpackage` заве�
 ```
 dpkg-deb: building package 'count-files' in '../count-files_1.0_all.deb'.
 ==> Готово:
--rw-r--r-- 1 root oleksii 3.2K Dec  4 06:49 dist/deb/count-files_1.0_all.deb
+-rw-r--r-- 1 root oleksii 3.8K Dec 10 13:29 dist/deb/count-files_1.0_all.deb
 ```
 
 ## 6. Перевірка пакета
@@ -111,10 +118,11 @@ dpkg-deb: building package 'count-files' in '../count-files_1.0_all.deb'.
 ### Вміст (`dpkg -c`)
 
 ```
+-rw-r--r-- root/root   275 ./etc/count-files.conf
 -rwxr-xr-x root/root  1483 ./usr/bin/count_files
 -rw-r--r-- root/root   256 ./usr/share/doc/count-files/changelog.gz
 -rw-r--r-- root/root  1017 ./usr/share/doc/count-files/copyright
--rw-r--r-- root/root   556 ./usr/share/man/man1/count_files.1.gz
+-rw-r--r-- root/root   648 ./usr/share/man/man1/count_files.1.gz
 ```
 
 ### Встановлення, запуск, видалення
@@ -122,13 +130,16 @@ dpkg-deb: building package 'count-files' in '../count-files_1.0_all.deb'.
 ```
 $ dpkg -i count-files_1.0_all.deb
 Setting up count-files (1.0) ...
+count-files installed to /usr/bin/count_files
+config: /etc/count-files.conf
+usage:  count_files   (manual: man count_files)
 
 $ count_files
 ======================================
 Підрахунок файлів у директорії /etc
 ======================================
 
-Кількість звичайних файлів: 41
+Кількість звичайних файлів: 42
 
 (Директорії та символічні посилання не враховані)
 
@@ -138,10 +149,11 @@ Version: 1.0
 Depends: bash, coreutils, findutils
 
 $ dpkg -r count-files
+Removing count-files ...
 Removing count-files (1.0) ...
 ```
 
-Повний лог: [`docs/lab05-deb.txt`](lab05-deb.txt).
+Повний лог: [`docs/logs/lab05-deb.txt`](logs/lab05-deb.txt).
 
 ## 7. Порівняння RPM та DEB (п. 5.4, завдання 4)
 
@@ -189,7 +201,7 @@ Removing count-files (1.0) ...
 
 | Пункт | Статус |
 |-------|--------|
-| 1. Додати конфігураційний файл | ⏳ |
-| 2. Скрипти `postinst` / `prerm` | ⏳ |
+| 1. Додати конфігураційний файл | ✅ `packaging/count-files.conf` → `/etc/count-files.conf` (conffile) |
+| 2. Скрипти `postinst` / `prerm` | ✅ `debian/postinst`, `debian/prerm` — повідомлення при встановленні/видаленні |
 | 3. PPA-репозиторій на Launchpad | ⏳ (потребує окремого акаунта Launchpad) |
 | 4. Порівняти RPM та DEB | ✅ див. таблицю вище |

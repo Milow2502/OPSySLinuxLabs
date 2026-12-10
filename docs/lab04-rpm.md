@@ -23,8 +23,10 @@ Red Hat (Fedora, CentOS, RHEL, Oracle Linux).
 packaging/rpm/
 ├── count-files.spec     # spec-файл пакета
 └── build-rpm.sh         # скрипт збірки у контейнері
-packaging/man/
-└── count_files.1        # man-сторінка (спільна для RPM і DEB)
+packaging/
+├── count-files.conf     # конфігураційний файл -> /etc/count-files.conf
+└── man/
+    └── count_files.1    # man-сторінка (спільна для RPM і DEB)
 ```
 
 ## 3. Spec-файл
@@ -45,7 +47,8 @@ Requires:       findutils
 %description
 A Bash script that counts the number of regular files
 in the /etc directory, excluding directories and symbolic links.
-The package also ships a manual page.
+The package also ships a manual page and a configuration
+file (/etc/count-files.conf, TARGET_DIR=/etc).
 
 %prep
 %setup -q
@@ -53,8 +56,10 @@ The package also ships a manual page.
 %install
 mkdir -p %{buildroot}%{_bindir}
 mkdir -p %{buildroot}%{_mandir}/man1
+mkdir -p %{buildroot}%{_sysconfdir}
 install -m 755 count_files.sh %{buildroot}%{_bindir}/count_files
 install -m 644 count_files.1 %{buildroot}%{_mandir}/man1/count_files.1
+install -m 644 count-files.conf %{buildroot}%{_sysconfdir}/count-files.conf
 
 %post
 echo "count-files installed to %{_bindir}/count_files"
@@ -63,6 +68,7 @@ echo "usage: count_files   (manual: man count_files)"
 %files
 %{_bindir}/count_files
 %{_mandir}/man1/count_files.1*
+%config(noreplace) %{_sysconfdir}/count-files.conf
 
 %changelog
 * Fri Dec 04 2026 Serhiienko Oleksii Pi-242 <milow25022006@gmail.com> - 1.0-1
@@ -73,9 +79,11 @@ echo "usage: count_files   (manual: man count_files)"
 
 - `BuildArch: noarch` — пакет містить лише shell-скрипт, тому не залежить від архітектури;
 - `Requires` — явно вказані `bash`, `coreutils` (`wc`), `findutils` (`find`);
-- окремі `mkdir -p` для `%{_bindir}` і `%{_mandir}/man1` — щоб `install` не падав;
+- окремі `mkdir -p` для `%{_bindir}`, `%{_mandir}/man1` і `%{_sysconfdir}` — щоб `install` не падав;
 - `%post` інформує про встановлення (завдання п. 4.4, п. 3);
-- man-сторінка входить до пакета (завдання п. 4.4, п. 1).
+- man-сторінка входить до пакета (завдання п. 4.4, п. 1);
+- конфігураційний файл позначається `%config(noreplace)`, щоб зміни
+  користувача в `/etc/count-files.conf` не перезатиралися при оновленні.
 
 ## 4. Збірка
 
@@ -92,7 +100,7 @@ echo "usage: count_files   (manual: man count_files)"
 Wrote: /root/rpmbuild/SRPMS/count-files-1.0-1.fc45.src.rpm
 Wrote: /root/rpmbuild/RPMS/noarch/count-files-1.0-1.fc45.noarch.rpm
 ==> Готово:
--rw-r--r-- 1 root oleksii 8.8K Dec  4 06:47 dist/rpm/count-files-1.0-1.fc45.noarch.rpm
+-rw-r--r-- 1 root oleksii 9.3K Dec 10 13:28 dist/rpm/count-files-1.0-1.fc45.noarch.rpm
 ```
 
 ## 5. Перевірка пакета
@@ -105,11 +113,11 @@ Version      : 1.0
 Release      : 1.fc45
 Architecture : noarch
 Group        : Unspecified
-Size         : 2043
+Size         : 2410
 License      : GPL-3.0-or-later
 Signature    : (none)
 Source RPM   : count-files-1.0-1.fc45.src.rpm
-Build Date   : Fri Dec  4 06:47:55 2026
+Build Date   : Thu Dec 10 13:28:38 2026
 URL          : https://github.com/Milow2502/OPSySLinuxLabs
 Summary      : Script to count regular files in /etc
 Description  :
@@ -121,6 +129,7 @@ The package also ships a manual page.
 ### Вміст (`rpm -qlp`)
 
 ```
+/etc/count-files.conf
 /usr/bin/count_files
 /usr/share/man/man1/count_files.1.gz
 ```
@@ -137,7 +146,7 @@ $ count_files
 Підрахунок файлів у директорії /etc
 ======================================
 
-Кількість звичайних файлів: 52
+Кількість звичайних файлів: 53
 
 (Директорії та символічні посилання не враховані)
 
@@ -150,7 +159,7 @@ package removed
 > Тому для встановлення використано `--nosignature`. У реальному репозиторії
 > пакет підписують ключем (`rpm --addsign`) — це виходить за межі лабораторної.
 
-Повний лог збірки та перевірки: [`docs/lab04-rpm.txt`](lab04-rpm.txt).
+Повний лог збірки та перевірки: [`docs/logs/lab04-rpm.txt`](logs/lab04-rpm.txt).
 
 ## 6. Відповіді на контрольні питання
 
@@ -185,6 +194,6 @@ spec-файл переносимим між дистрибутивами.
 | Пункт | Статус |
 |-------|--------|
 | 1. Додати man-сторінку | ✅ `packaging/man/count_files.1` → `/usr/share/man/man1/` |
-| 2. Створити конфігураційний файл | ⏳ винесено в лаб. №5 (спільний `count-files.conf`) |
+| 2. Створити конфігураційний файл | ✅ `packaging/count-files.conf` → `%config(noreplace) /etc/count-files.conf` (`TARGET_DIR=/etc`) |
 | 3. Скрипти `%pre` / `%post` | ✅ `%post` з інформуванням користувача |
 | 4. Версія 2.0 з новими функціями | ✅ функціонал реалізовано в `count_files_ext.sh` |

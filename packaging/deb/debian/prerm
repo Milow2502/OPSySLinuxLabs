@@ -1,0 +1,21 @@
+#!/bin/sh
+# prerm — виконується перед видаленням пакета count-files
+set -e
+
+case "$1" in
+    remove)
+        echo "Removing count-files ..."
+        ;;
+    upgrade|deconfigure)
+        ;;
+    failed-upgrade)
+        ;;
+    *)
+        echo "prerm called with unknown argument '$1'" >&2
+        exit 1
+        ;;
+esac
+
+#DEBHELPER#
+
+exit 0

@@ -51,6 +51,7 @@
 | Файл | Призначення |
 |------|-------------|
 | `docker-compose.yml` | опис сервісів, томів, мережі, лімітів |
+| `.env.example` | шаблон локального `.env` (без секретів); справжній `.env` у Git не комітиться |
 | `jenkins/master/Dockerfile` | образ контролера: Jenkins LTS + Docker CLI |
 | `jenkins/master/plugins.txt` | список плагінів, що встановлюються у образ |
 | `jenkins/agent/Dockerfile` | образ агента: inbound-agent + інструменти збірки |
@@ -228,7 +229,7 @@ spaios-jenkins-master   spaios/jenkins-master:lts     Up 5 minutes    127.0.0.1:
 | Плагіни | 77 (git, workflow-aggregator, docker-workflow, configuration-as-code, ssh-agent, credentials-binding, timestamper, ws-cleanup та ін.) |
 | Credential | `github-deploy-key` (SSH, read-only deploy key) |
 
-Повний лог перевірки: [`lab07-run.txt`](lab07-run.txt).
+Повний лог перевірки: [`docs/logs/lab07-run.txt`](logs/lab07-run.txt).
 
 ---
 

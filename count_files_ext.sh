@@ -78,16 +78,21 @@ if [ ! -r "$TARGET_DIR" ]; then
 fi
 
 # --- Формування параметрів find ---
-FIND_ARGS=("$TARGET_DIR")
-[ -n "$MAXDEPTH" ] && FIND_ARGS+=(-maxdepth "$MAXDEPTH")
-[ -n "$EXTENSION" ] && FIND_ARGS+=(-name "*.${EXTENSION#.}")
+# DIR_ARGS — спільні для всіх типів об'єктів;
+# NAME_ARGS — фільтр за розширенням, застосовується лише до звичайних файлів
+# (інакше статистика директорій і посилань рахувала б об'єкти з тим самим
+# розширенням у назві, що неправильно).
+DIR_ARGS=("$TARGET_DIR")
+[ -n "$MAXDEPTH" ] && DIR_ARGS+=(-maxdepth "$MAXDEPTH")
+NAME_ARGS=()
+[ -n "$EXTENSION" ] && NAME_ARGS+=(-name "*.${EXTENSION#.}")
 
 # --- Підрахунок ---
-files=$(find "${FIND_ARGS[@]}" -type f 2>/dev/null | wc -l)
-dirs=$(find "${FIND_ARGS[@]}" -mindepth 1 -type d 2>/dev/null | wc -l)
-links=$(find "${FIND_ARGS[@]}" -type l 2>/dev/null | wc -l)
+files=$(find "${DIR_ARGS[@]}" "${NAME_ARGS[@]}" -type f 2>/dev/null | wc -l)
+dirs=$(find "${DIR_ARGS[@]}" -mindepth 1 -type d 2>/dev/null | wc -l)
+links=$(find "${DIR_ARGS[@]}" -type l 2>/dev/null | wc -l)
 
-total_bytes=$(find "${FIND_ARGS[@]}" -type f -printf '%s\n' 2>/dev/null |
+total_bytes=$(find "${DIR_ARGS[@]}" "${NAME_ARGS[@]}" -type f -printf '%s\n' 2>/dev/null |
               awk '{sum += $1} END {print sum + 0}')
 
 # --- Виведення ---

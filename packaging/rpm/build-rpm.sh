@@ -35,6 +35,7 @@ docker run --rm \
 
         mkdir -p ~/rpmbuild/SOURCES/count-files-1.0
         cp /src/count_files.sh \
+           /src/packaging/count-files.conf \
            /src/packaging/man/count_files.1 \
            ~/rpmbuild/SOURCES/count-files-1.0/
 
