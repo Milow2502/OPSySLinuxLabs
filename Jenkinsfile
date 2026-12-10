@@ -108,11 +108,14 @@ pipeline {
 
         stage('Test RPM Installation') {
             steps {
+                // Пакет передається у контейнер через stdin (tar):
+                // bind-mount шлях workspace агента не існує на хості,
+                // де крутиться Docker-демон (sibling container).
                 sh '''
-                    docker run --rm \
-                        -v "$PWD/dist/rpm:/packages:ro" \
-                        fedora:latest \
+                    tar -C dist/rpm -cf - . | docker run --rm -i fedora:latest \
                         bash -euo pipefail -c '
+                            mkdir -p /packages
+                            tar -xf - -C /packages
                             dnf install -y -q findutils
                             rpm -ivh --nosignature /packages/*.rpm
                             ls -l /usr/bin/count_files /etc/count-files.conf
@@ -126,11 +129,12 @@ pipeline {
 
         stage('Test DEB Installation') {
             steps {
+                // Пакет передається у контейнер через stdin (tar) — див. RH-Fedora stage вище.
                 sh '''
-                    docker run --rm \
-                        -v "$PWD/dist/deb:/packages:ro" \
-                        ubuntu:latest \
+                    tar -C dist/deb -cf - . | docker run --rm -i ubuntu:latest \
                         bash -euo pipefail -c '
+                            mkdir -p /packages
+                            tar -xf - -C /packages
                             export DEBIAN_FRONTEND=noninteractive
                             apt-get update -qq
                             apt-get install -y -qq findutils
