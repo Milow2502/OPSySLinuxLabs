@@ -40,6 +40,9 @@ services:
       - JENKINS_WEB_SOCKET=true
       - JENKINS_AGENT_WORKDIR=/home/jenkins/agent
     mem_limit: 1g
+    # доступ користувача jenkins до /var/run/docker.sock (gid групи docker на хості)
+    group_add:
+      - "982"
     networks:
       - spaios-net
 
