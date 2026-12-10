@@ -2,14 +2,14 @@
 
 **Мета:** розгорнути Jenkins (master + agent) у Docker, конфігурація як код.
 
-## Як влаштовано
+### Як влаштовано
 
 - `jenkins-master` — контролер, `numExecutors: 0` (сам збірок не виконує), образ свій: `jenkins/jenkins:lts` + Docker CLI, плагіни з `plugins.txt` (git, workflow-aggregator, docker-workflow, configuration-as-code, ssh-agent, credentials-binding, timestamper, ws-cleanup)
 - `jenkins-agent` (`agent-1`, мітка `linux`, 2 виконавці) — образ `inbound-agent` + інструменти: debhelper/devscripts, rpm/rpm2cpio, shellcheck, git, docker-ce-cli
 - Мережа `spaios-net`, дані — volume `spaios_jenkins_home` (`/var/jenkins_home`)
 - Агент підключається по WebSocket, тому порт 50000 назовні не відкрито
 
-## Файли
+### Файли
 
 ```
 docker-compose.yml          # сервіси, volume, мережа, ліміти
@@ -22,7 +22,7 @@ jenkins/job/config.xml      # job для лаб. №8
 jenkins/create-job.sh       # створити/оновити job через API
 ```
 
-## Ключові рішення в compose
+### Ключові рішення в compose
 
 - Порт тільки на localhost: `127.0.0.1:18080:8080` (8081 був зайнятий)
 - Ліміти: master `mem_limit: 1536m`, агент `1g`; JVM `-Xmx1g`
@@ -31,7 +31,7 @@ jenkins/create-job.sh       # створити/оновити job через API
 - Секрети: пароль адміна — у `.env` (600, у `.gitignore`), deploy-key монтується read-only у `/run/secrets/github_deploy_key`, ключ read-only і лежить credential-ом `github-deploy-key` (JCasC читає його з файлу)
 - JCasC монтується read-only у `/var/jenkins_home/casc_configs`
 
-## Перший запуск
+### Перший запуск
 
 ```bash
 ./jenkins/bootstrap.sh
@@ -39,7 +39,7 @@ jenkins/create-job.sh       # створити/оновити job через API
 
 Скрипт: генерує `.env` і deploy-key (якщо немає), піднімає master і чекає HTTP 200, додає host key GitHub, вичитує секрет агента в `.env`, піднімає агента. Повторний запуск безпечний.
 
-## Результат перевірки
+### Результат перевірки
 
 ```
 spaios-jenkins-master  Up  127.0.0.1:18080->8080/tcp
@@ -48,7 +48,7 @@ Jenkins 2.580.3, master numExecutors=0, agent-1 online (2 виконавці)
 Ліміти: 1610612736 / 1073741824 байт
 ```
 
-## Проблеми і рішення
+### Проблеми і рішення
 
 - Порт 8081 зайнятий → Jenkins на `127.0.0.1:18080`
 - Плагін `blueocean` тягнув битий `sse-gateway` → прибрано з `plugins.txt`

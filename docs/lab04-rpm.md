@@ -4,7 +4,7 @@
 
 Збірка — у контейнері Fedora, бо хост — Ubuntu: відтворювано і без змін у системі хоста.
 
-## Файли
+### Файли
 
 ```
 packaging/rpm/count-files.spec   # spec пакета
@@ -13,7 +13,7 @@ packaging/count-files.conf       # конфіг -> /etc/count-files.conf
 packaging/man/count_files.1      # man-сторінка
 ```
 
-## Spec (основне)
+### Spec (основне)
 
 ```
 Name: count-files, Version: 1.0, Release: 1%{?dist}, BuildArch: noarch
@@ -29,7 +29,7 @@ Requires: bash, coreutils, findutils
 
 `%config(noreplace)` — правки користувача в `/etc/count-files.conf` не затруться при оновленні пакета.
 
-## Збірка і перевірка
+### Збірка і перевірка
 
 ```bash
 ./packaging/rpm/build-rpm.sh

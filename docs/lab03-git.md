@@ -5,7 +5,7 @@
 - Репозиторій: https://github.com/Milow2502/OPSySLinuxLabs (Private, гілка `main`)
 - Створено без початкових файлів, `README.md`/`.gitignore`/`LICENSE` додано локально
 
-## Команди
+### Команди
 
 ```bash
 mkdir -p ~/labs/OPSySLinuxLabs && cd ~/labs/OPSySLinuxLabs

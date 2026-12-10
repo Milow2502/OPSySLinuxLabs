@@ -4,7 +4,7 @@
 
 Файл: `Jenkinsfile` (job `OPSySLinuxLabs`, SCM по `github-deploy-key`, гілка `*/main`, `scriptPath: Jenkinsfile`).
 
-## Стадії
+### Стадії
 
 ```
 Checkout -> Lint -> Test Script -> Build RPM -> Build DEB -> Verify Packages
@@ -29,7 +29,7 @@ Checkout -> Lint -> Test Script -> Build RPM -> Build DEB -> Verify Packages
 ./jenkins/create-job.sh --build  # + запустити збірку
 ```
 
-## Результат
+### Результат
 
 - Build **№11 — SUCCESS**, 44,3 с, коміт `3397b73`
 - RPM `count-files-1.0-1.noarch.rpm` (8957 байт), DEB `count-files_1.0_all.deb` (3900 байт)

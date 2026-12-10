@@ -4,7 +4,7 @@
 
 Файл: `.github/workflows/build-packages.yml`
 
-## Jobs
+### Jobs
 
 - `lint` — `bash -n`, ShellCheck, запуск обох скриптів (ubuntu-latest)
 - `build-rpm` — `packaging/rpm/build-rpm.sh` у контейнері Fedora, перевірка `rpm -qip`, артефакт `rpm-package`
@@ -14,7 +14,7 @@
 Тригери: push і PR у `main`, теги `v*`, ручний `workflow_dispatch`.
 Права токена за замовчуванням `contents: read`, запис (`contents: write`) — тільки в `release`.
 
-## Результат
+### Результат
 
 - Run `47275274941` — ✅ success (lint ~9 с, RPM ~31 с, DEB ~51 с)
 - Артефакти `rpm-package` і `deb-package` доступні на сторінці запуску

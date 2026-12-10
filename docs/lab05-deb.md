@@ -2,7 +2,7 @@
 
 **Мета:** зібрати DEB-пакет зі скриптом `count_files`.
 
-## Файли
+### Файли
 
 ```
 packaging/deb/build-deb.sh      # збірка в контейнері -> dist/deb/
@@ -27,7 +27,7 @@ packaging/count-files.conf etc/
 
 Версія — native `1.0` (без `-1` ревізії, інакше `dpkg-buildpackage` падає на native-пакетах).
 
-## Збірка і перевірка
+### Збірка і перевірка
 
 ```bash
 ./packaging/deb/build-deb.sh
@@ -49,7 +49,7 @@ dpkg -r count-files
 
 У control-архіві також `conffiles`, `postinst`, `prerm` — повідомлення при встановленні/видаленні.
 
-## RPM vs DEB (коротко)
+### RPM vs DEB (коротко)
 
 - Збірка: `rpmbuild` + один spec vs `dpkg-buildpackage` + папка `debian/`
 - Залежності: `Requires:` vs `Depends:`
