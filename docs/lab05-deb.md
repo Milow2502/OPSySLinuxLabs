@@ -1,72 +1,22 @@
-# Лабораторна робота №5 — Створення DEB-пакета
+# Лабораторна робота №5 — DEB-пакет
 
-**Мета:** освоїти процес створення DEB-пакетів для дистрибутивів Linux на базі
-Debian (Ubuntu, Debian, Linux Mint).
+**Мета:** зібрати DEB-пакет зі скриптом `count_files`.
+**Дата:** 2026-12-04, збірка в контейнері `ubuntu:latest`
 
-**Дата виконання:** 2026-12-04
-**Середовище збірки:** контейнер `ubuntu:latest`, хост — Ubuntu
-
----
-
-## 1. Структура пакета
+## Файли
 
 ```
-packaging/deb/
-├── build-deb.sh          # збірка у контейнері
-└── debian/
-    ├── control           # метадані та залежності
-    ├── rules             # інструкції debhelper
-    ├── install           # що і куди встановлювати (включно з /etc/count-files.conf)
-    ├── changelog         # історія змін
-    ├── copyright         # ліцензія (DEP-5)
-    ├── postinst          # повідомлення після встановлення
-    └── prerm             # повідомлення перед видаленням
+packaging/deb/build-deb.sh      # збірка в контейнері -> dist/deb/
+packaging/deb/debian/control    # метадані, залежить від debhelper-compat (= 13)
+packaging/deb/debian/rules      # мінімальний: dh $@
+packaging/deb/debian/install    # що і куди ставити
+packaging/deb/debian/changelog, copyright (DEP-5)
+packaging/deb/debian/postinst, prerm
+packaging/count-files.conf      # конфіг -> /etc/count-files.conf
+packaging/man/count_files.1
 ```
 
-Конфігураційний файл спільний з RPM-пакетом — `packaging/count-files.conf`
-(`TARGET_DIR=/etc`); у DEB він потрапляє в `/etc/` і автоматично позначається
-як conffile, тому правки користувача зберігаються при оновленні пакета.
-
-`debian/compat` не створюється: рівень сумісності задано сучасною формою
-`Build-Depends: debhelper-compat (= 13)` — це рекомендований спосіб для
-debhelper 13+.
-
-## 2. Файл `debian/control`
-
-```
-Source: count-files
-Section: utils
-Priority: optional
-Maintainer: Serhiienko Oleksii <milow25022006@gmail.com>
-Build-Depends: debhelper-compat (= 13)
-Standards-Version: 4.6.2
-Homepage: https://github.com/Milow2502/OPSySLinuxLabs
-Rules-Requires-Root: no
-
-Package: count-files
-Architecture: all
-Depends: ${misc:Depends},
-         bash,
-         coreutils,
-         findutils
-Description: Script to count regular files in /etc
- ...
-```
-
-`Architecture: all` — аналог `BuildArch: noarch` у RPM: пакет платформо-незалежний.
-
-## 3. Файл `debian/rules`
-
-```make
-#!/usr/bin/make -f
-
-%:
-	dh $@
-```
-
-Мінімальний rules: усю роботу (копіювання файлів, стиснення man-сторінки,
-md5sums, контрольні скрипти) виконує `dh`. Замість `override_dh_auto_install`
-використано декларативний `debian/install` — це коротше і не дублює логіку:
+`debian/install`:
 
 ```
 count_files usr/bin/
@@ -74,133 +24,50 @@ packaging/man/count_files.1 usr/share/man/man1/
 packaging/count-files.conf etc/
 ```
 
-## 4. Версія пакета
+Файл у `/etc/` debhelper сам позначає conffile — правки користувача зберігаються при оновленні.
 
-Використано **native-пакет** з версією `1.0` (без Debian-ревизії), як і
-передбачає `dh_make --native` з методичних вказівок. Варіант `1.0-1` для
-native-пакета неприпустимий — `dpkg-buildpackage` завершується помилкою
-«native package version may not have a revision». Для версії з ревизією
-потрібен формат `3.0 (quilt)` та orig-архів.
+Версія — native `1.0` (без `-1` ревізії, інакше `dpkg-buildpackage` падає на native-пакетах).
 
-## 5. Збірка
+## Збірка і перевірка
 
 ```bash
 ./packaging/deb/build-deb.sh
+docker run --rm -v "$PWD/dist/deb:/out:ro" ubuntu:latest \
+  bash -c 'dpkg -I /out/*.deb; dpkg -c /out/*.deb'
+dpkg -i dist/deb/count-files_1.0_all.deb
+count_files        # -> 42 файли (у контейнері Ubuntu)
+dpkg -r count-files
 ```
 
-Результат:
+Результат: `dist/deb/count-files_1.0_all.deb` (3,8 КБ). Усередині:
 
 ```
-dpkg-deb: building package 'count-files' in '../count-files_1.0_all.deb'.
-==> Готово:
--rw-r--r-- 1 root oleksii 3.8K Dec 10 13:29 dist/deb/count-files_1.0_all.deb
+./etc/count-files.conf
+./usr/bin/count_files
+./usr/share/doc/count-files/{changelog.gz,copyright}
+./usr/share/man/man1/count_files.1.gz
 ```
 
-## 6. Перевірка пакета
+У control-архіві також `conffiles`, `postinst`, `prerm` — повідомлення при встановленні/видаленні.
 
-### Метадані (`dpkg -I`)
+## RPM vs DEB (коротко)
 
-```
- new Debian package, version 2.0.
- size 3178 bytes: control archive=590 bytes.
- Package: count-files
- Version: 1.0
- Architecture: all
- Maintainer: Serhiienko Oleksii <milow25022006@gmail.com>
- Installed-Size: 14
- Depends: bash, coreutils, findutils
- Section: utils
- Priority: optional
- Homepage: https://github.com/Milow2502/OPSySLinuxLabs
- Description: Script to count regular files in /etc
-```
+- Збірка: `rpmbuild` + один spec vs `dpkg-buildpackage` + папка `debian/`
+- Залежності: `Requires:` vs `Depends:`
+- Установка/видалення: `rpm -ivh`/`rpm -e` vs `dpkg -i`/`dpkg -r`
+- Без архітектури: `BuildArch: noarch` vs `Architecture: all`
 
-### Вміст (`dpkg -c`)
+## Контрольні питання
 
-```
--rw-r--r-- root/root   275 ./etc/count-files.conf
--rwxr-xr-x root/root  1483 ./usr/bin/count_files
--rw-r--r-- root/root   256 ./usr/share/doc/count-files/changelog.gz
--rw-r--r-- root/root  1017 ./usr/share/doc/count-files/copyright
--rw-r--r-- root/root   648 ./usr/share/man/man1/count_files.1.gz
-```
+1. **Структура DEB** — `ar`-архів: `debian-binary`, `control.tar.*` (control, md5sums, скрипти), `data.tar.*` (файли).
+2. **`debian/control`** — метадані source- і binary-пакетів, залежності для `dpkg`/`apt`.
+3. **debhelper** — набір `dh_*`: установка файлів, стиснення man, md5sums; викликається через `dh $@` у `rules`.
+4. **Залежності** — `Depends:` у control (можна з версією, напр. `bash (>= 5.0)`), для збірки — `Build-Depends:`.
+5. **`dpkg` vs `apt`** — dpkg працює лише з локальними файлами, apt сам тягне пакети і залежності з репозиторіїв.
 
-### Встановлення, запуск, видалення
+## Самостійна робота
 
-```
-$ dpkg -i count-files_1.0_all.deb
-Setting up count-files (1.0) ...
-count-files installed to /usr/bin/count_files
-config: /etc/count-files.conf
-usage:  count_files   (manual: man count_files)
-
-$ count_files
-======================================
-Підрахунок файлів у директорії /etc
-======================================
-
-Кількість звичайних файлів: 42
-
-(Директорії та символічні посилання не враховані)
-
-$ dpkg -s count-files
-Status: install ok installed
-Version: 1.0
-Depends: bash, coreutils, findutils
-
-$ dpkg -r count-files
-Removing count-files ...
-Removing count-files (1.0) ...
-```
-
-
-## 7. Порівняння RPM та DEB (п. 5.4, завдання 4)
-
-| Аспект | RPM | DEB |
-|--------|-----|-----|
-| Інструмент збірки | `rpmbuild` + spec | `dpkg-buildpackage` + `debian/` |
-| Опис пакета | один spec-файл | набір файлів у `debian/` |
-| Встановлення | `rpm -ivh` | `dpkg -i` |
-| Видалення | `rpm -e` | `dpkg -r` / `apt remove` |
-| Метадані | `rpm -qip`, `rpm -qlp` | `dpkg -I`, `dpkg -c` |
-| Залежності | `Requires:` | `Depends:` |
-| Скрипти | `%pre`, `%post` | `preinst`, `postinst` |
-| Підпис | GPG (`rpm --addsign`) | GPG (`debsign`) |
-| Архітектурно-незалежні | `BuildArch: noarch` | `Architecture: all` |
-| Репозиторій | `dnf`/`yum` | `apt` |
-
-## 8. Відповіді на контрольні питання
-
-**1. Яка структура DEB-пакета?**
-`ar`-архів із трьох частин: `debian-binary` (версія формату, «2.0»),
-`control.tar.gz` (control, md5sums, maintainer-скрипти) і `data.tar.gz`
-(самі файли зі шляхами відносно кореня).
-
-**2. Для чого використовується файл `debian/control`?**
-Містить метадані джерела (Source, Maintainer, Build-Depends) та бінарного
-пакета (Package, Architecture, Depends, Description). З нього генерується
-`control` усередині архіву, за яким `dpkg`/`apt` вирішують залежності.
-
-**3. Що таке debhelper і для чого він потрібен?**
-Набір команд `dh_*`, що автоматизують типові кроки збірки: встановлення файлів,
-стиснення man-сторінок, генерація md5sums, обробка maintainer-скриптів.
-`dh $@` у `debian/rules` викликає потрібну послідовність.
-
-**4. Як вказати залежності пакета в DEB?**
-Полем `Depends:` у `debian/control` (можна з версіями: `bash (>= 5.0)`).
-Для збірки — `Build-Depends:`. Підстановки `${misc:Depends}`, `${shlibs:Depends}`
-заповнює `dpkg-shlibdeps`/`dh_gencontrol`.
-
-**5. Яка різниця між `dpkg` та `apt`?**
-`dpkg` працює з локальними `.deb`-файлами і не вміє завантажувати пакети чи
-розв'язувати залежності. `apt` — надбудова над `dpkg`, яка працює з
-репозиторіями, завантажує пакети та автоматично ставить відсутні залежності.
-
-## 9. Завдання для самостійної роботи
-
-| Пункт | Статус |
-|-------|--------|
-| 1. Додати конфігураційний файл | ✅ `packaging/count-files.conf` → `/etc/count-files.conf` (conffile) |
-| 2. Скрипти `postinst` / `prerm` | ✅ `debian/postinst`, `debian/prerm` — повідомлення при встановленні/видаленні |
-| 3. PPA-репозиторій на Launchpad | ⏳ (потребує окремого акаунта Launchpad) |
-| 4. Порівняти RPM та DEB | ✅ див. таблицю вище |
+- Конфіг ✅ `/etc/count-files.conf`
+- `postinst`/`prerm` ✅
+- Порівняння RPM/DEB ✅ (вище)
+- PPA на Launchpad — не робив (треба окремий акаунт)
