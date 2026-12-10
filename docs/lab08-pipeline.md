@@ -30,8 +30,8 @@ Checkout ──▶ Lint ──▶ Test Script ──▶ Build RPM ──▶ Buil
 | **Build RPM** | готує `rpmbuild`-дерево, збирає `count-files-1.0-1.noarch.rpm`, показує `rpm -qip` |
 | **Build DEB** | збирає `count-files_1.0_all.deb` через `dpkg-buildpackage`, показує `dpkg -I` |
 | **Verify Packages** | `ls`, `rpm -qlp`, `dpkg -c` — перевірка вмісту обох пакетів |
-| **Test RPM Installation** | у контейнері `fedora`: `rpm -ivh`, перевірка `/usr/bin/count_files` і `/etc/count-files.conf`, запуск `count_files`, видалення пакета |
-| **Test DEB Installation** | у контейнері `ubuntu`: `dpkg -i`, перевірка файлів, запуск `count_files`, видалення пакета |
+| **Test RPM Installation** | у контейнері `fedora`: пакет передається через stdin (tar), `rpm -ivh`, перевірка `/usr/bin/count_files` і `/etc/count-files.conf`, запуск `count_files`, видалення пакета |
+| **Test DEB Installation** | у контейнері `ubuntu`: пакет передається через stdin (tar), `dpkg -i`, перевірка файлів, запуск `count_files`, видалення пакета |
 | **Post** | архівує `dist/**/*.rpm` і `dist/**/*.deb`, очищає workspace |
 
 Install-тести виконуються через `docker run` на агенті (сокет Docker
@@ -39,6 +39,12 @@ Install-тести виконуються через `docker run` на аген�
 дистрибутива, встановлений `count_files` запускається, після чого пакет
 видаляється. Так пайплайн доводить не лише збірку, а й працездатність
 готових пакетів.
+
+Пакет у контейнер передається через **stdin (tar)**, а не bind-mount:
+контейнер запускає хостовий Docker-демон, а workspace агента існує лише
+всередині контейнера агента — шлях виду `/home/jenkins/agent/workspace/...`
+на хості не існує, і bind-mount змонтував би порожню директорію
+(збірка №10).
 
 Пайплайн виконується на агенті `agent-1` (мітка `linux`), має таймаут
 20 хвилин, зберігає останні 10 збірок і друкує таймстемпи в лог.
@@ -149,24 +155,19 @@ Job `OPSySLinuxLabs` створюється з `jenkins/job/config.xml`:
 
 ## 5. Результати виконання
 
-> **Оновлення 2026-12-10:** до пайплайна додано етапи
-> `Test RPM Installation` і `Test DEB Installation` (встановлення пакетів
-> у контейнери Fedora/Ubuntu та запуск встановленого `count_files` —
-> вручну ці команди перевірено, `Jenkinsfile` пройшов валідацію Jenkins).
-> Цифри нижче — збірка №8 від 04.12.2026 (без install-етапів); після
-> наступного запуску Pipeline з GitHub цей розділ і
-> `docs/logs/lab08-pipeline.txt` будуть оновлені новими результатами.
+Фінальна верифікація — збірка №11 від 2026-12-10 (коміт `3397b73`):
+SUCCESS, усі етапи включно з install-тестами пакетів у контейнерах.
 
 | Показник | Значення |
 |----------|----------|
-| Build | **#8** |
+| Build | **#11** |
 | Результат | **SUCCESS** |
-| Тривалість | 10,981 с |
-| Коміт | `a48ae52` |
+| Тривалість | 44,3 с |
+| Коміт | `3397b73` |
 | Агент | `agent-1` |
-| RPM | `count-files-1.0-1.noarch.rpm` (8,2 KiB, 8406 байт) |
-| DEB | `count-files_1.0_all.deb` (3,2 KiB, 3288 байт) |
-| Архів | `jobs/OPSySLinuxLabs/builds/8/archive/dist/...` |
+| RPM | `count-files-1.0-1.noarch.rpm` (8957 байт) |
+| DEB | `count-files_1.0_all.deb` (3900 байт) |
+| Архів | `jobs/OPSySLinuxLabs/builds/11/archive/dist/...` |
 
 Історія збірок (перші спроби — налагодження конфігурації):
 
@@ -176,7 +177,10 @@ Job `OPSySLinuxLabs` створюється з `jenkins/job/config.xml`:
 | 2–3 | ABORTED | очікування агента з неправильною міткою |
 | 4 | FAILURE | на агенті був відсутній `known_hosts` |
 | 5 | FAILURE | `cleanWs()` спрацював раніше за `archiveArtifacts` |
-| **6–8** | **SUCCESS** | усі етапи пройдено, артефакти збережено |
+| 6–8 | SUCCESS | усі етапи пройдено, артефакти збережено (без install-тестів) |
+| 9 | FAILURE | `docker: not found` на агенті — в образі агента не було Docker CLI |
+| 10 | FAILURE | bind-mount workspace у sibling-контейнер: хост не бачить шляхів усередині агента, `/packages` порожній |
+| **11** | **SUCCESS** | Docker CLI в образі агента + `group_add` на docker-socket + пакети в контейнер через stdin (tar) |
 
 Ключові рядки логу:
 
@@ -189,16 +193,17 @@ Verifying host key using known hosts file
 ...
 + ./count_files.sh
 Кількість звичайних файлів: 54
-+ ./count_files_ext.sh
-  Звичайні файли:      54
-  Директорії:          40
-  Символічні посилання: 4
-  Загальний розмір:    180KB (184028 байт)
 ...
 Wrote: /home/jenkins/rpmbuild/RPMS/noarch/count-files-1.0-1.noarch.rpm
 ...
 dpkg-deb: building package 'count-files' in '../count-files_1.0_all.deb'.
-...
+... (Verify Packages: rpm -qlp / dpkg -c, у пакетах є /etc/count-files.conf)
+... (Test RPM Installation, контейнер fedora)
+Кількість звичайних файлів: 53
+RPM install test OK
+... (Test DEB Installation, контейнер ubuntu)
+Кількість звичайних файлів: 42
+DEB install test OK
 Archiving artifacts
 Recording fingerprints
 [WS-CLEANUP] done
@@ -221,6 +226,9 @@ Finished: SUCCESS
 | `No artifacts found` після успішних stage | `archiveArtifacts` перенесено в `always` перед `cleanWs()` |
 | `cleanWs` падає, якщо агент не виділявся | виклик захищено перевіркою `if (env.WORKSPACE)` |
 | `rpm: cannot open Packages database` | попередження: збірка виконується не від root; на результат не впливає |
+| `docker: not found` на агенті (збірка №9) | у `jenkins/agent/Dockerfile` додано `docker-ce-cli` (сокет Docker уже монтувався в compose) |
+| `permission denied` на `/var/run/docker.sock` | агент додано в групу `docker` хоста: `group_add: ["982"]` у `docker-compose.yml` |
+| `open of /packages/*.rpm failed` (збірка №10) | sibling-контейнер не бачить bind-mount шляхів усередині агента; пакети передаються через stdin (tar) |
 
 ---
 
@@ -267,7 +275,7 @@ Jenkins бере SCM, прив'язаний до job, і клонує/оновл
 | Завдання | Статус |
 |----------|--------|
 | Декларативний пайплайн у `Jenkinsfile` | ✅ виконано |
-| Етапи перевірки, тестування, збірки RPM і DEB | ✅ виконано |
+| Етапи перевірки, тестування, збірки RPM і DEB, install-тести в контейнерах | ✅ виконано (збірка №11) |
 | Публікація артефактів | ✅ виконано |
 | Запуск пайплайна з SCM за deploy-key | ✅ виконано |
 | Таймаут і збереження історії збірок | ✅ виконано |
@@ -279,8 +287,10 @@ Jenkins бере SCM, прив'язаний до job, і клонує/оновл
 
 ## 9. Висновок
 
-Створено робочий декларативний пайплайн, який із чистого репозиторію на
+Створити робочий декларативний пайплайн, який із чистого репозиторію на
 окремому агенті проходить статичний аналіз, тестування, збірку RPM і DEB,
-перевірку вмісту пакетів та архівування артефактів. Збірка №8 (фінальний
-коміт `a48ae52`) завершилась успішно за 11,0 с; повторні запуски відтворювані
-завдяки JCasC, фіксованим образам і `Jenkinsfile` у Git.
+перевірку вмісту пакетів, встановлення обох пакетів у контейнери Fedora та
+Ubuntu із запуском встановленого скрипта, та архівування артефактів.
+Фінальна збірка №11 (коміт `3397b73`) завершилась успішно за 44,3 с;
+повторні запуски відтворювані завдяки JCasC, фіксованим образам
+і `Jenkinsfile` у Git.

@@ -46,7 +46,7 @@ Fingerprint:
 256 SHA256:t3J0nYwGxlmHsVoBAME4p+6MHpis43saVu30lZFyzBA milow25022006@gmail.com (ED25519)
 ```
 
-Публічний ключ (його треба додати в GitHub → Settings → SSH and GPG keys → New SSH key):
+Публічний ключ (додано в GitHub → Settings → SSH and GPG keys → New SSH key):
 
 ```
 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF5gh4LIj4Vs6/eCXRUSM/+3pNwKJxx0JQUB+xbkT61l milow25022006@gmail.com
@@ -56,17 +56,15 @@ ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF5gh4LIj4Vs6/eCXRUSM/+3pNwKJxx0JQUB+xbkT61l
 
 ## 4. Перевірка з'єднання
 
-Після додавання ключа перевірка виконується командою:
+Перевірено 2026-12-10 на сервері після додавання ключа:
 
 ```bash
-ssh -T git@github.com
-```
-
-Очікуваний результат:
-
-```
+$ ssh -T git@github.com
 Hi Milow2502! You've successfully authenticated, but GitHub does not provide shell access.
 ```
+
+З цим ключем сервер тепер може напряму робити `git push` у репозиторій
+(до цього push виконувався з робочої станції).
 
 ## 5. Налаштування Git
 

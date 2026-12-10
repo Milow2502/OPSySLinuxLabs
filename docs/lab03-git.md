@@ -90,6 +90,10 @@ To https://github.com/Milow2502/OPSySLinuxLabs.git
 branch 'main' set up to track 'origin/main'.
 ```
 
+> **Оновлення 2026-12-10:** на сервері налаштовано remote `origin`
+> (`git@github.com:Milow2502/OPSySLinuxLabs.git`, ключ із лаб. №1), і
+> `git push origin main` напряму з сервера перевірено (коміт `5b0d3ef`).
+
 > **Примітка щодо середовища.** На сервері тимчасово недоступне розв'язання імен
 > (DNS налаштований через Tailscale, який не віддає конфігурацію), тому `git push`
 > виконано з робочої станції, а історія комітів перенесена без змін через

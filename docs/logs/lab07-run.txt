@@ -1,41 +1,30 @@
 Лабораторна робота №7 — перевірка середовища Jenkins
-Дата: 2026-12-05T05:17:53+00:00
-Хост: milow-server (192.168.0.148)
+Дата: 2026-12-10T13:49:48+00:00
+Хост: milow-server
 
 == docker compose ps ==
-NAME                    IMAGE                         COMMAND                  SERVICE          CREATED        STATUS        PORTS
-spaios-jenkins-agent    spaios/jenkins-agent:latest   "/usr/local/bin/jenk…"   jenkins-agent    23 hours ago   Up 23 hours   
-spaios-jenkins-master   spaios/jenkins-master:lts     "/usr/bin/tini -- /u…"   jenkins-master   23 hours ago   Up 23 hours   50000/tcp, 127.0.0.1:18080->8080/tcp
+NAME                    IMAGE                         COMMAND                  SERVICE          CREATED         STATUS         PORTS
+spaios-jenkins-agent    spaios/jenkins-agent:latest   "/usr/local/bin/jenk…"   jenkins-agent    4 minutes ago   Up 4 minutes   
+spaios-jenkins-master   spaios/jenkins-master:lts     "/usr/bin/tini -- /u…"   jenkins-master   6 days ago      Up 6 days      50000/tcp, 127.0.0.1:18080->8080/tcp
 
 == ліміти пам'яті ==
 /spaios-jenkins-master: 1610612736 байт
 /spaios-jenkins-agent: 1073741824 байт
 
+== агент: docker CLI + доступ до сокета ==
+Docker version 29.10.1, build c48360f
+uid=1000(jenkins) gid=1000(jenkins) groups=1000(jenkins),982
+
 == версія Jenkins ==
 X-Jenkins: 2.580.3
 
 == вузли ==
-"displayName":"Built-In Node"
-"numExecutors":0
-"offline":false
-"displayName":"agent-1"
-"numExecutors":2
-"offline":false
-"displayName":"Nodes"
+agent-1 offline=False numExecutors=2 idle=True
+Built-In Node offline=False numExecutors=0 idle=True
 
-== кількість плагінів ==
-77
+== остання збірка pipeline (lab08) ==
+#11 SUCCESS duration=44327ms http://localhost:18080/job/OPSySLinuxLabs/11/
 
-== job ==
-"name":"OPSySLinuxLabs"
-"color":"blue"
-
-== остання успішна збірка ==
-"duration":10981
-"number":8
-"result":"SUCCESS"
-"previousBuild":{"number":7
-
-== артефакти останньої успішної збірки ==
-/var/jenkins_home/jobs/OPSySLinuxLabs/builds/8/archive/dist/deb/count-files_1.0_all.deb (3288 байт)
-/var/jenkins_home/jobs/OPSySLinuxLabs/builds/8/archive/dist/rpm/count-files-1.0-1.noarch.rpm (8406 байт)
+== артефакти останньої збірки ==
+-rw-r--r-- 1 jenkins jenkins 3900 Dec 10 13:48 /var/jenkins_home/jobs/OPSySLinuxLabs/builds/11/archive/dist/deb/count-files_1.0_all.deb
+-rw-r--r-- 1 jenkins jenkins 8957 Dec 10 13:47 /var/jenkins_home/jobs/OPSySLinuxLabs/builds/11/archive/dist/rpm/count-files-1.0-1.noarch.rpm

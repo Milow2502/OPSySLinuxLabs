@@ -74,6 +74,10 @@
 - **Docker CLI:** у контролер встановлено `docker-ce-cli` і
   `docker-compose-plugin`, а сокет `/var/run/docker.sock` монтується з хоста.
   Це дозволяє запускати `docker`-команди у пайплайнах без Docker-in-Docker.
+  Docker CLI встановлено також в образ агента (стадії install-тестів
+  лабораторної №8 запускають sibling-контейнери), а користувача `jenkins`
+  додано в групу `docker` хоста (`group_add: ["982"]`) — інакше він не може
+  відкрити `/var/run/docker.sock`.
 - **JCasC:** каталог `jenkins/casc` монтується read-only у
   `/var/jenkins_home/casc_configs`, шлях задається `CASC_JENKINS_CONFIG`.
 - **Секрети:** приватний deploy-key монтується read-only у
@@ -131,6 +135,10 @@ ws-cleanup
 - `build-essential`, `dpkg-dev`, `debhelper`, `devscripts`, `fakeroot` — для DEB;
 - `rpm`, `rpm2cpio`, `cpio` — для RPM;
 - `shellcheck` — статичний аналіз Bash-скриптів;
+- `docker-ce-cli` — щоб Pipeline запускав контейнери для install-тестів
+  (збірки №9–10 показали: без CLI — `docker: not found`, а bind-mount у
+  sibling-контейнер не працює для workspace агента, тому пакети передаються
+  через stdin);
 - `git`, `curl`, `ca-certificates`;
 - `known_hosts` з ключами GitHub (`ssh-keyscan`), щоб `git` на агенті
   проходив перевірку host key.
@@ -257,6 +265,8 @@ spaios-jenkins-master   spaios/jenkins-master:lts     Up 5 minutes    127.0.0.1:
 | `class hudson.slaves.JNLPLauncher` не бачить агента | у JNLP-дескрипторі секрет — **перший** аргумент, а не останній | виправлено парсинг у `bootstrap.sh` |
 | `There are no nodes with the label 'linux agent'` | label з пробілом сприймався як одна мітка | використано однослівну мітку `linux` |
 | `known_hosts file does not exist` на агенті | в образі агента не було ключів GitHub | додано `ssh-keyscan` у Dockerfile |
+| `docker: not found` на агенті (лаб. №8, збірка №9) | в образі агента не було Docker CLI | встановлено `docker-ce-cli` в `jenkins/agent/Dockerfile`, перезібрано тільки образ агента |
+| `permission denied` на `/var/run/docker.sock` | користувач `jenkins` не в групі `docker` хоста | `group_add: ["982"]` для сервісу агента в compose |
 
 ---
 
