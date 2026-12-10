@@ -49,9 +49,3 @@ dpkg -r count-files
 
 У control-архіві також `conffiles`, `postinst`, `prerm` — повідомлення при встановленні/видаленні.
 
-### RPM vs DEB (коротко)
-
-- Збірка: `rpmbuild` + один spec vs `dpkg-buildpackage` + папка `debian/`
-- Залежності: `Requires:` vs `Depends:`
-- Установка/видалення: `rpm -ivh`/`rpm -e` vs `dpkg -i`/`dpkg -r`
-- Без архітектури: `BuildArch: noarch` vs `Architecture: all`
