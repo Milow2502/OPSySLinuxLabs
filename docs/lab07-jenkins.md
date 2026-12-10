@@ -237,7 +237,6 @@ spaios-jenkins-master   spaios/jenkins-master:lts     Up 5 minutes    127.0.0.1:
 | Плагіни | 77 (git, workflow-aggregator, docker-workflow, configuration-as-code, ssh-agent, credentials-binding, timestamper, ws-cleanup та ін.) |
 | Credential | `github-deploy-key` (SSH, read-only deploy key) |
 
-Повний лог перевірки: [`docs/logs/lab07-run.txt`](logs/lab07-run.txt).
 
 ---
 

@@ -211,7 +211,6 @@ Recording fingerprints
 Finished: SUCCESS
 ```
 
-Повний лог: [`docs/logs/lab08-pipeline.txt`](logs/lab08-pipeline.txt).
 
 ---
 

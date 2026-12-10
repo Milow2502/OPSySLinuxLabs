@@ -153,7 +153,6 @@ Removing count-files ...
 Removing count-files (1.0) ...
 ```
 
-Повний лог: [`docs/logs/lab05-deb.txt`](logs/lab05-deb.txt).
 
 ## 7. Порівняння RPM та DEB (п. 5.4, завдання 4)
 
