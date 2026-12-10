@@ -1,7 +1,6 @@
 # Лабораторна робота №5 — DEB-пакет
 
 **Мета:** зібрати DEB-пакет зі скриптом `count_files`.
-**Дата:** 2026-12-04, збірка в контейнері `ubuntu:latest`
 
 ## Файли
 
@@ -56,18 +55,3 @@ dpkg -r count-files
 - Залежності: `Requires:` vs `Depends:`
 - Установка/видалення: `rpm -ivh`/`rpm -e` vs `dpkg -i`/`dpkg -r`
 - Без архітектури: `BuildArch: noarch` vs `Architecture: all`
-
-## Контрольні питання
-
-1. **Структура DEB** — `ar`-архів: `debian-binary`, `control.tar.*` (control, md5sums, скрипти), `data.tar.*` (файли).
-2. **`debian/control`** — метадані source- і binary-пакетів, залежності для `dpkg`/`apt`.
-3. **debhelper** — набір `dh_*`: установка файлів, стиснення man, md5sums; викликається через `dh $@` у `rules`.
-4. **Залежності** — `Depends:` у control (можна з версією, напр. `bash (>= 5.0)`), для збірки — `Build-Depends:`.
-5. **`dpkg` vs `apt`** — dpkg працює лише з локальними файлами, apt сам тягне пакети і залежності з репозиторіїв.
-
-## Самостійна робота
-
-- Конфіг ✅ `/etc/count-files.conf`
-- `postinst`/`prerm` ✅
-- Порівняння RPM/DEB ✅ (вище)
-- PPA на Launchpad — не робив (треба окремий акаунт)

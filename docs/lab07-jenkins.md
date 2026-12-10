@@ -1,7 +1,6 @@
 # Лабораторна робота №7 — Jenkins у Docker
 
 **Мета:** розгорнути Jenkins (master + agent) у Docker, конфігурація як код.
-**Дата:** 2026-12-04, Ubuntu Server, Docker + Compose v2
 
 ## Як влаштовано
 
@@ -59,20 +58,3 @@ Jenkins 2.580.3, master numExecutors=0, agent-1 online (2 виконавці)
 - Не було `known_hosts` на агенті → `ssh-keyscan github.com` у Dockerfile агента
 - `docker: not found` на агенті (лаб. №8) → `docker-ce-cli` в образ агента
 - `permission denied` на docker.sock → `group_add: ["982"]`
-
-## Контрольні питання
-
-1. **Jenkins** — контролер (UI, планування, конфіг), агенти (виконавці), плагіни, job і workspace.
-2. **Jenkins у Docker** — відтворювано, ізольовано, легко оновлювати і обмежувати ресурси.
-3. **Master/agent окремо** — контролер стабільний, агентів можна масштабувати і міняти інструменти.
-4. **JCasC** — конфігурація Jenkins у YAML при старті: версіонується і відтворюється.
-5. **Дані Jenkins** — у volume `spaios_jenkins_home` → `/var/jenkins_home`, переживають перестворення контейнера.
-6. **Новий агент** — вузол у JCasC/UI + секрет + контейнер `inbound-agent` з `JENKINS_URL/NAME/SECRET`.
-7. **docker.sock** — щоб пайплайн запускав контейнери на хості; привілей сильний, лише довіреним job.
-8. **Обмеження ресурсів** — `mem_limit`/`cpus`, `-Xmx` для JVM, `timeout` і `buildDiscarder` у Pipeline.
-
-## Самостійна робота
-
-- Jenkins + агент у Docker ✅, мітки ✅, JCasC ✅, ліміти ✅, deploy-key ✅
-- HTTPS/nginx — не треба (доступ тільки з localhost)
-- Другий агент — поза завданням

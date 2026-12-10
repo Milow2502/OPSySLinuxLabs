@@ -1,7 +1,6 @@
 # Лабораторна робота №4 — RPM-пакет
 
 **Мета:** зібрати RPM-пакет зі скриптом `count_files`.
-**Дата:** 2026-12-04, збірка в контейнері `fedora:latest`
 
 Збірка — у контейнері Fedora, бо хост — Ubuntu: відтворювано і без змін у системі хоста.
 
@@ -48,18 +47,3 @@ rpm -e count-files
 /usr/bin/count_files
 /usr/share/man/man1/count_files.1.gz
 ```
-
-## Контрольні питання
-
-1. **Spec-файл** — інструкція для `rpmbuild`: преамбула (Name/Version/Requires…), `%description`, `%prep`, `%build`, `%install`, `%files`, `%changelog`, скрипти `%pre/%post`.
-2. **`BuildArch: noarch`** — пакет без машинного коду, працює на будь-якій архітектурі.
-3. **Залежності** — `Requires:` (для фаз — `Requires(pre/post)`); шебанг сам додає `Requires: /usr/bin/bash`.
-4. **`%{_bindir}`** — макрос шляху виконуваних файлів (`/usr/bin`), spec стає переносимим між дистрибутивами.
-5. **`rpm -i` vs `-U`** — `-i` падає, якщо вже встановлено; `-U` встановлює або оновлює.
-
-## Самостійна робота
-
-- Man-сторінка ✅ (`packaging/man/count_files.1`)
-- Конфіг ✅ `/etc/count-files.conf`
-- Скрипт `%post` ✅
-- Розширені функції — в `count_files_ext.sh` (лаб. №2) ✅

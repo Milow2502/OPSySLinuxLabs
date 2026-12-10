@@ -1,7 +1,6 @@
 # Лабораторна робота №8 — Jenkins Pipeline
 
 **Мета:** Pipeline, який сам перевіряє скрипти, збирає RPM+DEB, ставить пакети в контейнери й запускає встановлений скрипт.
-**Дата:** 2026-12-04, фінальна збірка №11 — 2026-12-10
 
 Файл: `Jenkinsfile` (job `OPSySLinuxLabs`, SCM по `github-deploy-key`, гілка `*/main`, `scriptPath: Jenkinsfile`).
 
@@ -41,22 +40,5 @@ Checkout -> Lint -> Test Script -> Build RPM -> Build DEB -> Verify Packages
 - №9 FAILURE — `docker: not found` на агенті → додано Docker CLI в образ агента
 - №10 FAILURE — bind-mount: `/packages` порожній → пакети через stdin (tar)
 - №11 SUCCESS — усі етапи пройдено
-
-## Контрольні питання
-
-1. **Jenkins Pipeline** — процес збірки як код у `Jenkinsfile`, виконує контролер на агентах.
-2. **Declarative vs Scripted** — declarative має строгу структуру і читабельний, scripted — довільний Groovy, гнучкіший але складніший.
-3. **Jenkinsfile у Git** — версіонування, відтворюваність, CI змінюється разом з кодом.
-4. **`agent` / `stages` / `steps` / `post`** — де виконувати / етапи / кроки етапу / дії після завершення.
-5. **`checkout scm`** — клонування репозиторію job-а на агенті з налаштованими credentials.
-6. **Доступ до приватного репо** — окремий read-only SSH deploy-key як credential Jenkins.
-7. **Артефакти** — `archiveArtifacts` копіює файли в `builds/<n>/archive`, fingerprint для відстеження.
-8. **Відтворюваність** — фіксовані образи, `Jenkinsfile` у Git, чистий workspace кожної збірки.
-
-## Самостійна робота
-
-- Декларативний Pipeline ✅, етапи лінт/тест/збірки/install-тести ✅
-- Паралельні стадії RPM/DEB — можливе розширення, не вимагалося
-- Публікація пакетів — через GitHub Actions (лаб. №6)
 
 Висновок: пайплайн із чистого репозиторію сам проходить перевірки, збирає обидва пакети, ставить їх у контейнери своїх дистрибутивів і запускає встановлений скрипт. Фінальна збірка №11 — SUCCESS.
